@@ -15,7 +15,8 @@ Key:      put ANTHROPIC_API_KEY=sk-ant-... into the .env file (it is in .gitigno
 
 Second pass (expected market effect, -1..1): add --task impact before the command, e.g.
   python3 annotate_news.py --task impact submit
-  crypto_impact / gold_impact / economy_impact  bearish(-1) ... bullish(+1) for crypto, gold, global economy
+  gold_impact / economy_impact  bearish(-1) ... bullish(+1) for gold and the global economy
+  (crypto_impact is also asked for but not written to the output files)
 
 Commands:
   python3 annotate_news.py sample --n 20     # quick synchronous test, prints results
@@ -142,7 +143,9 @@ IMPACT_SCHEMA = {
     "required": ["items"],
     "additionalProperties": False,
 }
-IMPACT_COLS = ["crypto_impact", "gold_impact", "economy_impact"]
+# crypto_impact is still asked for (same prompt as the existing annotation, so gold/economy stay comparable),
+# but it is not written to the dataset: the column was removed from news_bd*_annotated.csv on 2026-12-05.
+IMPACT_COLS = ["gold_impact", "economy_impact"]
 
 TASKS = {
     "base": (SYSTEM, SCHEMA, RESULTS, STATE),

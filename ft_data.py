@@ -43,7 +43,7 @@ def text_b(r):
         return "" if pd.isna(v) else str(v).replace("|", ", ")
     return (f"{r['news']}\n"
             f"sentiment: {r['sentiment']} ({r['sentiment_score']:+.2f}); globality {r['globality']:.2f}; "
-            f"clickbait {r['clickbait']:.2f}; crypto impact {r['crypto_impact']:+.2f}; "
+            f"clickbait {r['clickbait']:.2f}; "
             f"gold impact {r['gold_impact']:+.2f}; economy impact {r['economy_impact']:+.2f}; "
             f"subjects: {s(r['subjects'])}; actors: {s(r['actors'])}")
 

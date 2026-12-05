@@ -31,7 +31,7 @@ ASSETS = {"btc": "btc_usd", "eth": "eth_usd", "gold": "gold_usd_oz"}
 THRESHOLDS = {"btc": 1.0, "eth": 1.0, "gold": 0.3}      # %, down <= -t < flat < +t <= up
 CLASSES = ["down", "flat", "up"]
 TARGETS = ["same", "next"]
-ANNOT_NUM = ["sentiment_score", "globality", "clickbait", "crypto_impact", "gold_impact", "economy_impact"]
+ANNOT_NUM = ["sentiment_score", "globality", "clickbait", "gold_impact", "economy_impact"]
 # months for the per-month breakdown on test (plan, section 7): Aug and Sep together
 MONTH_GROUPS = {"2026-08..09": ("2026-08-01", "2026-09-30"), "2026-10": ("2026-10-01", "2026-10-31"),
                 "2026-11": ("2026-11-01", "2026-11-30")}

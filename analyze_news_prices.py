@@ -18,10 +18,10 @@ import pandas as pd
 
 ASSETS = {"btc": "btc_usd", "eth": "eth_usd", "gold": "gold_usd_oz"}
 HORIZONS = {"1h": "1h", "4h": "4h", "24h": "24h"}
-IMPACT_COLS = ["crypto_impact", "gold_impact", "economy_impact"]
+IMPACT_COLS = ["gold_impact", "economy_impact"]   # crypto_impact removed from the data
 INERTIA_COLS = {a: f"inertia_{a}" for a in ASSETS}           # from add_price_features.py
 VOL_COLS = [f"volatility_{a}{w}" for a in ASSETS for w in ("", "_7d")]   # from add_price_features.py
-NEWS_FOR = {"btc": "crypto_impact", "eth": "crypto_impact", "gold": "gold_impact"}
+NEWS_FOR = {"gold": "gold_impact"}   # no crypto_impact any more, so news-vs-trend is gold only
 INERTIA_BINS = [-1.01, -0.3, -0.1, 0.1, 0.3, 1.0]
 INERTIA_LABELS = ["fall strong <=-0.3", "fall -0.3..-0.1", "flat -0.1..0.1", "rise 0.1..0.3", "rise strong >0.3"]
 
@@ -88,8 +88,8 @@ def news_vs_trend(a_df, h, min_abs=0.1):
     """Headline impact relative to the current trend: confirms it, goes against it, or no clear signal."""
     out = []
     for a, c in INERTIA_COLS.items():
-        imp = NEWS_FOR[a]
-        if c not in a_df or imp not in a_df:
+        imp = NEWS_FOR.get(a)
+        if imp is None or c not in a_df or imp not in a_df:
             continue
         x = a_df.dropna(subset=[c, imp, f"ret_{a}_{h}"]).copy()
         strong = (x[imp].abs() >= min_abs) & (x[c].abs() >= min_abs)

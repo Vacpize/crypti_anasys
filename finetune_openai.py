@@ -5,7 +5,7 @@ Fine-tunes an OpenAI model (default gpt-4.1-mini) to analyse a news headline on 
 Input:  one headline.
 Output: JSON with the same fields as news_bd*_annotated.csv:
         globality, clickbait, actors, subjects, sentiment, sentiment_score,
-        crypto_impact, gold_impact, economy_impact
+        gold_impact, economy_impact
 
 Training data comes from news_bd1_annotated.csv / news_bd2_annotated.csv.
 Split is by date, so the test set is "the future" for the model:
@@ -47,11 +47,11 @@ SYSTEM = (
     "clickbait 0..1 (how emotional / sensational the wording is), actors (countries, officials, "
     "companies, organisations, cryptocurrencies; never the outlet name), subjects (1-3 topic codes), "
     "sentiment positive/negative/neutral and sentiment_score -1..1 (is the event good or bad in general), "
-    "crypto_impact, gold_impact, economy_impact -1..1 (expected market effect, 0 = none)."
+    "gold_impact, economy_impact -1..1 (expected market effect, 0 = none)."
 )
 FIELDS = ["globality", "clickbait", "actors", "subjects", "sentiment", "sentiment_score",
-          "crypto_impact", "gold_impact", "economy_impact"]
-NUM_FIELDS = ["globality", "clickbait", "sentiment_score", "crypto_impact", "gold_impact", "economy_impact"]
+          "gold_impact", "economy_impact"]
+NUM_FIELDS = ["globality", "clickbait", "sentiment_score", "gold_impact", "economy_impact"]
 
 
 # ----------------------------- HELPERS -------------------------------------
@@ -80,7 +80,7 @@ def load_news():
     missing = [c for c in FIELDS if c not in df]
     if missing:
         sys.exit(f"Columns {missing} are missing - run annotate_news.py (both passes) first.")
-    df = df.dropna(subset=["globality", "crypto_impact"])
+    df = df.dropna(subset=["globality", "gold_impact"])
     df["time"] = pd.to_datetime(df["date"], format="mixed")
     df = df.drop_duplicates(subset="news").sort_values("time").reset_index(drop=True)
     return df
@@ -149,7 +149,7 @@ def cmd_prepare(args):
 
     # Balanced-ish sample: keep every headline with a strong market signal, fill the rest at random,
     # otherwise ~60% of examples would teach the model to answer "impact 0".
-    strong = train_pool[(train_pool[["crypto_impact", "gold_impact", "economy_impact"]].abs() >= 0.2).any(axis=1)]
+    strong = train_pool[(train_pool[["gold_impact", "economy_impact"]].abs() >= 0.2).any(axis=1)]
     strong = strong.sample(min(len(strong), args.train // 2), random_state=1)
     filler = train_pool.drop(strong.index).sample(args.train - len(strong), random_state=1)
     train = pd.concat([strong, filler]).sample(frac=1, random_state=1)
