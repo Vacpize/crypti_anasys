@@ -30,7 +30,14 @@ Fills gold_topics_news.csv for the first 5 years of news (2016-12-09 .. 2021-12-
    These are NOT on the same scale as volatility_gold / inertia_gold in news_bd*_annotated.csv
    (there: % per day and 24 hours of 30-minute prices).
 
-Rows after the first 5 years keep empty values. Original columns and row order are not changed.
+Rows after the first 5 years keep empty values (except gold_delta_next). Original columns and row order are not changed.
+3) gold_delta_next - what the gold price really did AFTER the news, %, all years with a known price
+   (gold_dxy.csv up to 2021-12-08, then the 08:00 UTC weekday rows of crypto_price_bd.csv, the same series).
+   News of day D get the move of the next trading day: from the first 08:00 UTC price after the news day is
+   over to the 08:00 price one trading day later. Most news have only a date, so the day of the news itself
+   is skipped: part of its move could have happened before the publication. News of a weekend belong to Friday.
+   This is the answer to compare forecasts with. It is the future: never give it to a model as an input.
+
 Removed from the file (all years), see unrelated_crypto(): news with bitcoin in the headline, and news
 with another cryptocurrency in the headline when neither headline nor description is about gold.
 
@@ -56,6 +63,7 @@ import annotate_news as an
 
 NEWS = "gold_topics_news.csv"
 PRICES = "gold_dxy.csv"
+PRICES_LATER = "crypto_price_bd.csv"   # only for gold_delta_next after PRICES_END
 NEWS_END = "2021-12-09"        # first 5 years of news are annotated (exclusive); move it to add a year
 BITCOIN = re.compile(r"bitcoin|\bbtc(usdt?)?\b|\bibit\b|\bgbtc\b", re.IGNORECASE)   # IBIT, GBTC = bitcoin funds
 CRYPTO = re.compile(r"(?<!not )crypto(?!graph)|\bethereum\b|\bdogecoin|stablecoin|altcoin|\bxrp\b|\bnfts?\b|\bdefi\b|"
@@ -109,6 +117,7 @@ FORECAST_SCHEMA = {
 PRICE_COLS = ["volatility_gold", "inertia_gold"]
 PASSES = ("base", "impact", "forecast", "surprise")
 TIME_COL = "published_utc"     # filled by fill_news_time.py, only kept here
+DELTA_COL = "gold_delta_next"
 
 split = an.chunks
 
@@ -198,13 +207,40 @@ def news_price_features(rows):
     return m.set_index("row")[PRICE_COLS]
 
 
+def next_day_moves():
+    """Trading day (date) -> move of the gold price during the NEXT trading day, 08:00 to 08:00 UTC, %."""
+    a = pd.read_csv(PRICES, usecols=["timestamp", "gold_usd_oz"], parse_dates=["timestamp"])
+    a = a.set_index("timestamp")["gold_usd_oz"]
+    b = pd.read_csv(PRICES_LATER, sep=";", usecols=["time_utc", "gold_usd_oz"], parse_dates=["time_utc"])
+    b = b.set_index("time_utc")["gold_usd_oz"]
+    p = pd.concat([a[a.index < PRICES_END], b[(b.index >= PRICES_END) & (b.index.weekday < 5)]]).dropna().sort_index()
+    p = p[p.index - p.index.normalize() == pd.Timedelta("8h")]
+    assert p.index.is_unique
+    p.index = p.index.normalize()
+    move = (p.shift(-1) / p - 1) * 100
+    return move.shift(-1).round(3)
+
+
+def news_delta_next(rows):
+    stamp = pd.to_datetime(pd.Series([r["date"] for r in rows]), format="mixed")
+    pub = pd.to_datetime(pd.Series([r.get(TIME_COL) or None for r in rows]))
+    date_only = stamp.dt.strftime("%H:%M:%S").isin(["07:00:00", "08:00:00"]) & pub.isna()
+    # with a known time the news day starts at 08:00 UTC, like the price day
+    day = stamp.dt.normalize().where(date_only, (pub.fillna(stamp) - pd.Timedelta("8h")).dt.normalize())
+    left = pd.DataFrame({"day": day.astype("datetime64[ns]"), "row": range(len(rows))}).sort_values("day", kind="stable")
+    moves = next_day_moves().rename("move").rename_axis("day").reset_index()
+    moves["day"] = moves["day"].astype("datetime64[ns]")
+    m = pd.merge_asof(left, moves, on="day", direction="backward", tolerance=pd.Timedelta("5D"))
+    return m.set_index("row")["move"].sort_index()
+
+
 def weighted_impact(impact, forecast):
     """gold_impact scaled by how much the headline can still move the price (see the docstring above)."""
     return round(impact * ((forecast + 1) / 2) ** 2, 3) + 0.0      # + 0.0 turns -0.0 into 0.0
 
 
 def save_news(rows):
-    cols = ORIG_COLS + ANNOT_COLS + PRICE_COLS + ([TIME_COL] if TIME_COL in rows[0] else [])
+    cols = ORIG_COLS + ANNOT_COLS + PRICE_COLS + [c for c in (TIME_COL, DELTA_COL) if c in rows[0]]
     tmp = NEWS + ".tmp"
     with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, cols, delimiter=";", quoting=csv.QUOTE_ALL)
@@ -243,10 +279,13 @@ def write():
         for c in PRICE_COLS:
             v = price.at[n, c]
             r[c] = "" if pd.isna(v) else v
+    delta = news_delta_next(rows)
+    for r, v in zip(rows, delta):
+        r[DELTA_COL] = "" if pd.isna(v) else v + 0.0
     save_news(rows)
     print(f"{NEWS}: {len(rows):,} rows, first 5 years {len(part):,}: "
           + ", ".join(f"{k} {v:,}" for k, v in done.items())
-          + f", price features {int(price['volatility_gold'].notna().sum()):,}")
+          + f", price features {int(price['volatility_gold'].notna().sum()):,}, {DELTA_COL} {int(delta.notna().sum()):,} (all years)")
 
 
 def main():
