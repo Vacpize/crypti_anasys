@@ -28,6 +28,8 @@ Fills gold_topics_news.csv for the first 5 years of news (2016-12-09 .. 2021-12-
    (there: % per day and 24 hours of 30-minute prices).
 
 Rows after the first 5 years keep empty values. Original columns and row order are not changed.
+Removed from the file (all years), see unrelated_crypto(): news with bitcoin in the headline, and news
+with another cryptocurrency in the headline when neither headline nor description is about gold.
 
 Commands (needs ANTHROPIC_API_KEY in .env, except `write`):
   python3 add_gold_news_features.py submit    # sends all annotation passes via Batch API
@@ -39,6 +41,8 @@ Commands (needs ANTHROPIC_API_KEY in .env, except `write`):
 import argparse
 import csv
 import os
+import re
+import zlib
 
 import anthropic
 import numpy as np
@@ -48,10 +52,12 @@ import annotate_news as an
 
 NEWS = "gold_topics_news.csv"
 PRICES = "gold_dxy.csv"
-# Parts of the news that are annotated: chunk id prefix -> end date (exclusive). To add another year,
-# append a part; never change an existing one, or the saved results stop matching their chunks.
-NEWS_PARTS = {"c": "2019-12-09", "y4_": "2020-12-09", "y5_": "2021-12-09"}
-NEWS_END = max(NEWS_PARTS.values())
+NEWS_END = "2021-12-09"        # first 5 years of news are annotated (exclusive); move it to add a year
+BITCOIN = re.compile(r"bitcoin|\bbtc(usdt?)?\b|\bibit\b|\bgbtc\b", re.IGNORECASE)   # IBIT, GBTC = bitcoin funds
+CRYPTO = re.compile(r"(?<!not )crypto(?!graph)|\bethereum\b|\bdogecoin|stablecoin|altcoin|\bxrp\b|\bnfts?\b|\bdefi\b|"
+                    r"\bbinance\b|\bcoinbase\b|\bsolana\b|\blitecoin\b|\busd[tc]\b|\btether\b", re.IGNORECASE)
+GOLD = re.compile(r"\bgold\b|bullion|precious metal|\bsilver\b|\bxau|\bpaxg\b", re.IGNORECASE)
+NOT_GOLD = re.compile(r"gold rush|gold coast|gold fur|gold grills|gold-i\b|bits of gold", re.IGNORECASE)   # not the metal
 PRICES_END = "2021-12-09"      # prices after this date are not used (exclusive)
 SCALE_END = "2020-12-09"       # volatility 0..1 is a rank among the days before this date; keep it fixed,
                                # otherwise all values already in the file change
@@ -108,25 +114,32 @@ for _task, _name in (("base", "gold"), ("impact", "gold_impact"), ("forecast", "
                        os.path.join(an.WORK_DIR, f"batches_{_name}.json"))
 
 
+def unrelated_crypto(row):
+    if BITCOIN.search(row["news"]):
+        return True
+    text = NOT_GOLD.sub(" ", row["news"] + " " + row["description"])
+    return bool(CRYPTO.search(row["news"])) and not GOLD.search(text)
+
+
 def load_news():
     with open(NEWS, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter=";"))
-    return rows
+        return [r for r in csv.DictReader(f, delimiter=";") if not unrelated_crypto(r)]
 
 
-def headlines(rows):
-    """[(row number in the file, headline)] for all annotated years."""
-    return [(i, r["news"]) for i, r in enumerate(rows) if r["date"] < NEWS_END]
+def news_id(row):
+    """Number made from the url (unique in the file): stays the same when rows are added or removed."""
+    return zlib.crc32(row["url"].encode())
 
 
-def all_chunks(rows):
-    """{chunk id: [(row number, headline)]}, every part is split into chunks on its own."""
-    out, start = {}, ""
-    for prefix, end in NEWS_PARTS.items():
-        part = [(i, text) for i, text in headlines(rows) if start <= rows[i]["date"] < end]
-        out.update({prefix + cid[1:]: chunk for cid, chunk in split(part).items()})
-        start = end
-    return out
+def annotated_rows(rows):
+    return [r for r in rows if r["date"] < NEWS_END]
+
+
+def missing_chunks(rows, task):
+    """{chunk id: [(news id, headline)]} for the rows that have no saved answer of this pass yet."""
+    have = {k for items in an.load_done(an.TASKS[task][2]).values() for k in items}
+    todo = [(news_id(r), r["news"]) for r in annotated_rows(rows) if str(news_id(r)) not in have]
+    return {f"n{chunk[0][0]}": chunk for chunk in split(todo).values()}
 
 
 def price_features():
@@ -143,12 +156,12 @@ def price_features():
     return out.where(n >= MIN_DAYS).round(3).rename_axis("time").reset_index()
 
 
-def news_price_features(rows, idx):
-    t = pd.to_datetime(pd.Series([rows[i]["date"] for i in idx]))
+def news_price_features(rows):
+    t = pd.to_datetime(pd.Series([r["date"] for r in rows]))
     # 07:00:00 / 08:00:00 is a "date only" stamp (midnight in California, summer / winter time):
     # both mean the start of the same day, so both get that day's 08:00 price
     t = t.where(t.dt.strftime("%H:%M:%S") != "07:00:00", t + pd.Timedelta("1h"))
-    left = pd.DataFrame({"time": t.astype("datetime64[ns]"), "row": idx}).sort_values("time", kind="stable")
+    left = pd.DataFrame({"time": t.astype("datetime64[ns]"), "row": range(len(rows))}).sort_values("time", kind="stable")
     feats = price_features()
     feats["time"] = feats["time"].astype("datetime64[ns]")
     m = pd.merge_asof(left, feats, on="time", direction="backward", tolerance=pd.Timedelta("5D"))
@@ -162,14 +175,18 @@ def weighted_impact(impact, forecast):
 
 def write():
     rows = load_news()
-    idx = [i for i, _ in headlines(rows)]
+    part = annotated_rows(rows)
     base, impact, forecast = ({int(k): v for items in an.load_done(an.TASKS[t][2]).values() for k, v in items.items()}
                               for t in ("base", "impact", "forecast"))
-    price = news_price_features(rows, idx)
+    price = news_price_features(part)
     for r in rows:
         r.update(dict.fromkeys(ANNOT_COLS + PRICE_COLS, ""))
-    for i in idx:
-        r, a, m = rows[i], base.get(i), impact.get(i)
+    done = dict.fromkeys(("annotated", "impact", "forecast"), 0)
+    for n, r in enumerate(part):
+        i = news_id(r)
+        a, m, f = base.get(i), impact.get(i), forecast.get(i)
+        for k, v in zip(done, (a, m, f)):
+            done[k] += v is not None
         if a:
             r.update(globality=an.clamp(a["globality"], 0, 1), clickbait=an.clamp(a["clickbait"], 0, 1),
                      actors="|".join(dict.fromkeys(s.strip() for s in a["actors"] if s.strip())),
@@ -177,12 +194,12 @@ def write():
                      sentiment_score=an.clamp(a["sentiment_score"], -1, 1))
         if m:
             r.update({c: an.clamp(m[c], -1, 1) for c in an.IMPACT_COLS})
-        if i in forecast:
-            r["forecast"] = an.clamp(forecast[i]["forecast"], -1, 1)
+        if f:
+            r["forecast"] = an.clamp(f["forecast"], -1, 1)
             if m:
                 r["gold_impact"] = weighted_impact(r["gold_impact"], r["forecast"])
         for c in PRICE_COLS:
-            v = price.at[i, c]
+            v = price.at[n, c]
             r[c] = "" if pd.isna(v) else v
     tmp = NEWS + ".tmp"
     with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
@@ -190,8 +207,9 @@ def write():
         w.writeheader()
         w.writerows(rows)
     os.replace(tmp, NEWS)
-    print(f"{NEWS}: {len(rows):,} rows, first {len(NEWS_PARTS) + 2} years {len(idx):,}: annotated {len(base):,}, "
-          f"impact {len(impact):,}, forecast {len(forecast):,}, price features {int(price['volatility_gold'].notna().sum()):,}")
+    print(f"{NEWS}: {len(rows):,} rows, first 5 years {len(part):,}: "
+          + ", ".join(f"{k} {v:,}" for k, v in done.items())
+          + f", price features {int(price['volatility_gold'].notna().sum()):,}")
 
 
 def main():
@@ -202,11 +220,11 @@ def main():
         an.load_env()
         client = anthropic.Anthropic()
         an.load_rows = load_news
-        an.all_headlines = all_chunks
-        an.chunks = lambda chunks: chunks         # already split by all_chunks()
+        an.chunks = lambda chunks: chunks         # already split by missing_chunks()
         an.write_outputs = lambda data: None      # the output file is written once, by write()
         for task in ("base", "impact", "forecast"):
             an.use_task(task)
+            an.all_headlines = lambda rows, task=task: missing_chunks(rows, task)
             {"submit": an.cmd_submit, "status": an.cmd_status, "collect": an.cmd_collect}[cmd](
                 client, argparse.Namespace(limit=0))
     if cmd in ("collect", "write"):
