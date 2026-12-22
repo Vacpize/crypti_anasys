@@ -103,6 +103,7 @@ FORECAST_SCHEMA = {
     "additionalProperties": False,
 }
 PRICE_COLS = ["volatility_gold", "inertia_gold"]
+TIME_COL = "published_utc"     # filled by fill_news_time.py, only kept here
 
 split = an.chunks
 
@@ -173,6 +174,16 @@ def weighted_impact(impact, forecast):
     return round(impact * ((forecast + 1) / 2) ** 2, 3) + 0.0      # + 0.0 turns -0.0 into 0.0
 
 
+def save_news(rows):
+    cols = ORIG_COLS + ANNOT_COLS + PRICE_COLS + ([TIME_COL] if TIME_COL in rows[0] else [])
+    tmp = NEWS + ".tmp"
+    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, cols, delimiter=";", quoting=csv.QUOTE_ALL)
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(tmp, NEWS)
+
+
 def write():
     rows = load_news()
     part = annotated_rows(rows)
@@ -201,12 +212,7 @@ def write():
         for c in PRICE_COLS:
             v = price.at[n, c]
             r[c] = "" if pd.isna(v) else v
-    tmp = NEWS + ".tmp"
-    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, ORIG_COLS + ANNOT_COLS + PRICE_COLS, delimiter=";", quoting=csv.QUOTE_ALL)
-        w.writeheader()
-        w.writerows(rows)
-    os.replace(tmp, NEWS)
+    save_news(rows)
     print(f"{NEWS}: {len(rows):,} rows, first 5 years {len(part):,}: "
           + ", ".join(f"{k} {v:,}" for k, v in done.items())
           + f", price features {int(price['volatility_gold'].notna().sum()):,}")
