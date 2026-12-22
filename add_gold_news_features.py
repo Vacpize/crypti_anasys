@@ -8,11 +8,14 @@ Fills gold_topics_news.csv for the first 5 years of news (2016-12-09 .. 2021-12-
    here multiplied by ((forecast + 1) / 2)^2: a forecast or influential event keeps all of it,
    a recap keeps 25%, noise keeps 0. The sign does not change. In news_bd*_annotated.csv it is not
    weighted. The unweighted answers stay in annotation_work/results_gold_impact.jsonl.
-   Plus one column that exists only here (FORECAST_SYSTEM below):
+   Plus two columns that exist only here (FORECAST_SYSTEM and SURPRISE_SYSTEM below):
    forecast  -1..1   does the headline look ahead or sum up what already happened:
                      1 = forecast, or an influential event that can move the gold price
                      0 = report about a change that already happened, little further effect
                     -1 = noise: no relation to the gold market, or nothing new
+   surprise   0..1   how unexpected the news is for the gold market: 0 = expected, routine or unrelated,
+                     1 = shock. It is the model's judgement from the wording of the headline, not a
+                     difference between published figures and analysts' forecasts. It has no direction.
    The model sees only the headline, never the real price, so the labels do not leak the future.
 
 2) State of the gold market right before the news, from gold_dxy.csv
@@ -40,6 +43,7 @@ Commands (needs ANTHROPIC_API_KEY in .env, except `write`):
 
 import argparse
 import csv
+import json
 import os
 import re
 import zlib
@@ -64,7 +68,7 @@ SCALE_END = "2020-12-09"       # volatility 0..1 is a rank among the days before
 WINDOW = 10                    # trading days
 MIN_DAYS = 5                   # fewer daily changes than this -> empty value
 ORIG_COLS = ["date", "news", "description", "url", "publisher", "topics"]
-ANNOT_COLS = an.NEW_COLS + an.IMPACT_COLS + ["forecast"]
+ANNOT_COLS = an.NEW_COLS + an.IMPACT_COLS + ["forecast", "surprise"]
 
 FORECAST_SYSTEM = """You annotate news headlines for a dataset used to study how news moves the gold price.
 
@@ -103,13 +107,38 @@ FORECAST_SCHEMA = {
     "additionalProperties": False,
 }
 PRICE_COLS = ["volatility_gold", "inertia_gold"]
+PASSES = ("base", "impact", "forecast", "surprise")
 TIME_COL = "published_utc"     # filled by fill_news_time.py, only kept here
 
 split = an.chunks
 
 # separate result files, so the annotation of news_bd1/news_bd2 is not touched
+SURPRISE_SYSTEM = """You annotate news headlines for a dataset used to study how news moves the gold price.
+
+Markets react not to the news itself but to how much it differs from what was expected. For every headline return one item with:
+- id: the id given in the input.
+- surprise: number 0..1 — how unexpected the news is for participants of the gold market at the moment of publication.
+
+Scale:
+  0.0 = no surprise: unrelated to gold and the economy (sports medals, awards, product reviews, celebrity jewellery, local crime), or nothing new (how-to articles, price quote pages, adverts, history)
+  0.2 = routine or expected: ordinary daily price move, regular report, scheduled event that went as expected, preview, general opinion or a usual forecast
+  0.4 = somewhat unexpected: a noticeable move or figure, a new decision that was not obvious, a forecast clearly different from the usual ones
+  0.6 = clearly unexpected: data or a decision that differs from expectations ("unexpectedly", "surprise", "misses forecasts"), sharp jump or plunge, record or multi-year extreme, sudden policy change
+  0.8 = strong surprise with broad effect: large unscheduled decision, sudden ban or tax, major sanctions, a very large one-day price move
+  1.0 = shock nobody expected: emergency rate cut, outbreak of war, collapse of a major bank, abrupt global crisis
+
+Rules:
+- Judge only from the headline. Do not use knowledge of what happened later.
+- Surprise is not importance and not direction: an important but fully expected decision is about 0.2; a surprise can be good or bad for gold.
+- Sensational wording alone is not a surprise. An unusual event unrelated to gold and the economy is 0.
+- Use intermediate values when a headline is between two levels. Return exactly one item per input id, in the same order."""
+
+SURPRISE_SCHEMA = json.loads(json.dumps(FORECAST_SCHEMA).replace('"forecast"', '"surprise"'))
+
+an.TASKS["surprise"] = (SURPRISE_SYSTEM, SURPRISE_SCHEMA, None, None)
 an.TASKS["forecast"] = (FORECAST_SYSTEM, FORECAST_SCHEMA, None, None)
-for _task, _name in (("base", "gold"), ("impact", "gold_impact"), ("forecast", "gold_forecast")):
+for _task, _name in (("base", "gold"), ("impact", "gold_impact"), ("forecast", "gold_forecast"),
+                     ("surprise", "gold_surprise")):
     _sys, _schema, _, _ = an.TASKS[_task]
     an.TASKS[_task] = (_sys, _schema, os.path.join(an.WORK_DIR, f"results_{_name}.jsonl"),
                        os.path.join(an.WORK_DIR, f"batches_{_name}.json"))
@@ -187,16 +216,16 @@ def save_news(rows):
 def write():
     rows = load_news()
     part = annotated_rows(rows)
-    base, impact, forecast = ({int(k): v for items in an.load_done(an.TASKS[t][2]).values() for k, v in items.items()}
-                              for t in ("base", "impact", "forecast"))
+    base, impact, forecast, surprise = ({int(k): v for items in an.load_done(an.TASKS[t][2]).values() for k, v in items.items()}
+                                        for t in PASSES)
     price = news_price_features(part)
     for r in rows:
         r.update(dict.fromkeys(ANNOT_COLS + PRICE_COLS, ""))
-    done = dict.fromkeys(("annotated", "impact", "forecast"), 0)
+    done = dict.fromkeys(("annotated", "impact", "forecast", "surprise"), 0)
     for n, r in enumerate(part):
         i = news_id(r)
-        a, m, f = base.get(i), impact.get(i), forecast.get(i)
-        for k, v in zip(done, (a, m, f)):
+        a, m, f, s = base.get(i), impact.get(i), forecast.get(i), surprise.get(i)
+        for k, v in zip(done, (a, m, f, s)):
             done[k] += v is not None
         if a:
             r.update(globality=an.clamp(a["globality"], 0, 1), clickbait=an.clamp(a["clickbait"], 0, 1),
@@ -209,6 +238,8 @@ def write():
             r["forecast"] = an.clamp(f["forecast"], -1, 1)
             if m:
                 r["gold_impact"] = weighted_impact(r["gold_impact"], r["forecast"])
+        if s:
+            r["surprise"] = an.clamp(s["surprise"], 0, 1)
         for c in PRICE_COLS:
             v = price.at[n, c]
             r[c] = "" if pd.isna(v) else v
@@ -228,7 +259,7 @@ def main():
         an.load_rows = load_news
         an.chunks = lambda chunks: chunks         # already split by missing_chunks()
         an.write_outputs = lambda data: None      # the output file is written once, by write()
-        for task in ("base", "impact", "forecast"):
+        for task in PASSES:
             an.use_task(task)
             an.all_headlines = lambda rows, task=task: missing_chunks(rows, task)
             {"submit": an.cmd_submit, "status": an.cmd_status, "collect": an.cmd_collect}[cmd](
