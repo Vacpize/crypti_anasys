@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fills gold_topics_news.csv for the first 4 years of news (2016-12-09 .. 2020-12-08):
+Fills gold_topics_news.csv for the first 5 years of news (2016-12-09 .. 2021-12-08):
 
 1) Annotation by Claude, same prompts and columns as in news_bd*_annotated.csv (see annotate_news.py):
    globality, clickbait, actors, subjects, sentiment, sentiment_score, gold_impact, economy_impact.
@@ -15,9 +15,9 @@ Fills gold_topics_news.csv for the first 4 years of news (2016-12-09 .. 2020-12-
                     -1 = noise: no relation to the gold market, or nothing new
    The model sees only the headline, never the real price, so the labels do not leak the future.
 
-2) State of the gold market right before the news, from the first 4 years of gold_dxy.csv
+2) State of the gold market right before the news, from gold_dxy.csv
    (daily prices at 08:00 UTC), last WINDOW trading days:
-   volatility_gold  0..1   how strongly the price moves compared with all days of those 4 years:
+   volatility_gold  0..1   how strongly the price moves compared with all days of the first 4 years:
                            0 = the calmest day, 0.5 = a typical day, 1 = the most turbulent day
                            (percentile rank of the std of daily log returns)
    inertia_gold    -1..1   does the price keep its direction: 1 steady rise, -1 steady fall,
@@ -27,7 +27,7 @@ Fills gold_topics_news.csv for the first 4 years of news (2016-12-09 .. 2020-12-
    These are NOT on the same scale as volatility_gold / inertia_gold in news_bd*_annotated.csv
    (there: % per day and 24 hours of 30-minute prices).
 
-Rows after the first 4 years keep empty values. Original columns and row order are not changed.
+Rows after the first 5 years keep empty values. Original columns and row order are not changed.
 
 Commands (needs ANTHROPIC_API_KEY in .env, except `write`):
   python3 add_gold_news_features.py submit    # sends all annotation passes via Batch API
@@ -50,9 +50,11 @@ NEWS = "gold_topics_news.csv"
 PRICES = "gold_dxy.csv"
 # Parts of the news that are annotated: chunk id prefix -> end date (exclusive). To add another year,
 # append a part; never change an existing one, or the saved results stop matching their chunks.
-NEWS_PARTS = {"c": "2019-12-09", "y4_": "2020-12-09"}
+NEWS_PARTS = {"c": "2019-12-09", "y4_": "2020-12-09", "y5_": "2021-12-09"}
 NEWS_END = max(NEWS_PARTS.values())
-PRICES_END = "2020-12-09"      # first 4 years of prices (exclusive)
+PRICES_END = "2021-12-09"      # prices after this date are not used (exclusive)
+SCALE_END = "2020-12-09"       # volatility 0..1 is a rank among the days before this date; keep it fixed,
+                               # otherwise all values already in the file change
 WINDOW = 10                    # trading days
 MIN_DAYS = 5                   # fewer daily changes than this -> empty value
 ORIG_COLS = ["date", "news", "description", "url", "publisher", "topics"]
@@ -134,7 +136,9 @@ def price_features():
     n = step.rolling(WINDOW, min_periods=MIN_DAYS).count()
     vol = np.log(p).diff().rolling(WINDOW, min_periods=MIN_DAYS).std()
     inertia = step.rolling(WINDOW, min_periods=MIN_DAYS).sum() / step.abs().rolling(WINDOW, min_periods=MIN_DAYS).sum()
-    out = pd.DataFrame({"volatility_gold": (vol.rank() - 1) / (vol.count() - 1),
+    scale = np.sort(vol[vol.index < SCALE_END].dropna())
+    rank = pd.Series(np.searchsorted(scale, vol) / (len(scale) - 1), vol.index).clip(0, 1).where(vol.notna())
+    out = pd.DataFrame({"volatility_gold": rank,
                         "inertia_gold": inertia.clip(-1, 1)})
     return out.where(n >= MIN_DAYS).round(3).rename_axis("time").reset_index()
 
