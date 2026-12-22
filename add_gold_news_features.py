@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
 """
-Fills gold_topics_news.csv for the first 3 years of news (2016-12-09 .. 2019-12-08):
+Fills gold_topics_news.csv for the first 4 years of news (2016-12-09 .. 2020-12-08):
 
 1) Annotation by Claude, same prompts and columns as in news_bd*_annotated.csv (see annotate_news.py):
    globality, clickbait, actors, subjects, sentiment, sentiment_score, gold_impact, economy_impact.
-   gold_impact is the expected effect of the headline on the gold price, -1 (falls) .. 1 (rises).
+   gold_impact is the expected effect of the headline on the gold price, -1 (falls) .. 1 (rises),
+   here multiplied by ((forecast + 1) / 2)^2: a forecast or influential event keeps all of it,
+   a recap keeps 25%, noise keeps 0. The sign does not change. In news_bd*_annotated.csv it is not
+   weighted. The unweighted answers stay in annotation_work/results_gold_impact.jsonl.
+   Plus one column that exists only here (FORECAST_SYSTEM below):
+   forecast  -1..1   does the headline look ahead or sum up what already happened:
+                     1 = forecast, or an influential event that can move the gold price
+                     0 = report about a change that already happened, little further effect
+                    -1 = noise: no relation to the gold market, or nothing new
    The model sees only the headline, never the real price, so the labels do not leak the future.
 
 2) State of the gold market right before the news, from the first 4 years of gold_dxy.csv
@@ -19,10 +27,10 @@ Fills gold_topics_news.csv for the first 3 years of news (2016-12-09 .. 2019-12-
    These are NOT on the same scale as volatility_gold / inertia_gold in news_bd*_annotated.csv
    (there: % per day and 24 hours of 30-minute prices).
 
-Rows after the first 3 years keep empty values. Original columns and row order are not changed.
+Rows after the first 4 years keep empty values. Original columns and row order are not changed.
 
 Commands (needs ANTHROPIC_API_KEY in .env, except `write`):
-  python3 add_gold_news_features.py submit    # sends both annotation passes via Batch API
+  python3 add_gold_news_features.py submit    # sends all annotation passes via Batch API
   python3 add_gold_news_features.py status
   python3 add_gold_news_features.py collect   # downloads results, then does `write`
   python3 add_gold_news_features.py write     # rewrites the columns from saved results, no API calls
@@ -40,16 +48,59 @@ import annotate_news as an
 
 NEWS = "gold_topics_news.csv"
 PRICES = "gold_dxy.csv"
-NEWS_END = "2019-12-09"        # first 3 years of news (exclusive)
+# Parts of the news that are annotated: chunk id prefix -> end date (exclusive). To add another year,
+# append a part; never change an existing one, or the saved results stop matching their chunks.
+NEWS_PARTS = {"c": "2019-12-09", "y4_": "2020-12-09"}
+NEWS_END = max(NEWS_PARTS.values())
 PRICES_END = "2020-12-09"      # first 4 years of prices (exclusive)
 WINDOW = 10                    # trading days
 MIN_DAYS = 5                   # fewer daily changes than this -> empty value
 ORIG_COLS = ["date", "news", "description", "url", "publisher", "topics"]
-ANNOT_COLS = an.NEW_COLS + an.IMPACT_COLS
+ANNOT_COLS = an.NEW_COLS + an.IMPACT_COLS + ["forecast"]
+
+FORECAST_SYSTEM = """You annotate news headlines for a dataset used to study how news moves the gold price.
+
+For every headline return one item with:
+- id: the id given in the input.
+- forecast: number -1..1 — does the headline look ahead or bring an influential event (1), only report a change that already happened (0), or is it noise for the gold price (-1).
+
+Decide in this order:
+1. Noise, -1.0 to -0.5. The headline has no effect on the gold price or brings nothing new.
+   -1.0 = unrelated to the gold market: sports and other medals, awards, "gold" or "golden" as a name or colour, product reviews, celebrity jewellery, local crime, dentistry, gadgets
+   -0.7 = about gold, jewellery, coins or mining, but nothing new: how-to and educational articles, price quote / chart pages, fund pages, adverts, history of gold
+   -0.5 = minor news of a single small company, shop or local market
+2. Report of what already happened, -0.3 to 0.3. Market recaps and summaries: "gold falls on strong dollar", "gold ends the week higher", past sales, demand or reserves statistics.
+   0.0 = plain recap of a price move or of past data; -0.3 = recap of a narrow or local market; 0.3 = recap that also names a driver likely to keep working or hints at what comes next
+3. Forecast or influential event, 0.5 to 1.0.
+   0.5 = vague or minor outlook, preview of an upcoming event ("gold steady ahead of Fed meeting"), a moderately important new event
+   0.8 = clear forecast of the gold price, dollar, rates or demand; or an important new event for gold (central bank starts buying or selling gold, new import duty, rate decision)
+   1.0 = explicit strong forecast from a major institution, or a major event with a strong effect on gold (war, financial crisis, emergency rate cut)
+
+The sign is NOT the direction of the price: a forecast that gold will fall is also close to 1. An outlook about something unrelated to the gold market is noise (-1). A price move by itself is not an influential event, it is a recap (0). Use intermediate values when a headline is between two levels. Return exactly one item per input id, in the same order."""
+
+FORECAST_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"id": {"type": "integer"}, "forecast": {"type": "number"}},
+                "required": ["id", "forecast"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["items"],
+    "additionalProperties": False,
+}
 PRICE_COLS = ["volatility_gold", "inertia_gold"]
 
+split = an.chunks
+
 # separate result files, so the annotation of news_bd1/news_bd2 is not touched
-for _task, _name in (("base", "gold"), ("impact", "gold_impact")):
+an.TASKS["forecast"] = (FORECAST_SYSTEM, FORECAST_SCHEMA, None, None)
+for _task, _name in (("base", "gold"), ("impact", "gold_impact"), ("forecast", "gold_forecast")):
     _sys, _schema, _, _ = an.TASKS[_task]
     an.TASKS[_task] = (_sys, _schema, os.path.join(an.WORK_DIR, f"results_{_name}.jsonl"),
                        os.path.join(an.WORK_DIR, f"batches_{_name}.json"))
@@ -62,8 +113,18 @@ def load_news():
 
 
 def headlines(rows):
-    """[(row number in the file, headline)] for the first 3 years."""
+    """[(row number in the file, headline)] for all annotated years."""
     return [(i, r["news"]) for i, r in enumerate(rows) if r["date"] < NEWS_END]
+
+
+def all_chunks(rows):
+    """{chunk id: [(row number, headline)]}, every part is split into chunks on its own."""
+    out, start = {}, ""
+    for prefix, end in NEWS_PARTS.items():
+        part = [(i, text) for i, text in headlines(rows) if start <= rows[i]["date"] < end]
+        out.update({prefix + cid[1:]: chunk for cid, chunk in split(part).items()})
+        start = end
+    return out
 
 
 def price_features():
@@ -90,11 +151,16 @@ def news_price_features(rows, idx):
     return m.set_index("row")[PRICE_COLS]
 
 
+def weighted_impact(impact, forecast):
+    """gold_impact scaled by how much the headline can still move the price (see the docstring above)."""
+    return round(impact * ((forecast + 1) / 2) ** 2, 3) + 0.0      # + 0.0 turns -0.0 into 0.0
+
+
 def write():
     rows = load_news()
     idx = [i for i, _ in headlines(rows)]
-    base, impact = ({int(k): v for items in an.load_done(an.TASKS[t][2]).values() for k, v in items.items()}
-                    for t in ("base", "impact"))
+    base, impact, forecast = ({int(k): v for items in an.load_done(an.TASKS[t][2]).values() for k, v in items.items()}
+                              for t in ("base", "impact", "forecast"))
     price = news_price_features(rows, idx)
     for r in rows:
         r.update(dict.fromkeys(ANNOT_COLS + PRICE_COLS, ""))
@@ -107,6 +173,10 @@ def write():
                      sentiment_score=an.clamp(a["sentiment_score"], -1, 1))
         if m:
             r.update({c: an.clamp(m[c], -1, 1) for c in an.IMPACT_COLS})
+        if i in forecast:
+            r["forecast"] = an.clamp(forecast[i]["forecast"], -1, 1)
+            if m:
+                r["gold_impact"] = weighted_impact(r["gold_impact"], r["forecast"])
         for c in PRICE_COLS:
             v = price.at[i, c]
             r[c] = "" if pd.isna(v) else v
@@ -116,8 +186,8 @@ def write():
         w.writeheader()
         w.writerows(rows)
     os.replace(tmp, NEWS)
-    print(f"{NEWS}: {len(rows):,} rows, first 3 years {len(idx):,}: annotated {len(base):,}, "
-          f"impact {len(impact):,}, price features {int(price['volatility_gold'].notna().sum()):,}")
+    print(f"{NEWS}: {len(rows):,} rows, first {len(NEWS_PARTS) + 2} years {len(idx):,}: annotated {len(base):,}, "
+          f"impact {len(impact):,}, forecast {len(forecast):,}, price features {int(price['volatility_gold'].notna().sum()):,}")
 
 
 def main():
@@ -128,9 +198,10 @@ def main():
         an.load_env()
         client = anthropic.Anthropic()
         an.load_rows = load_news
-        an.all_headlines = headlines
+        an.all_headlines = all_chunks
+        an.chunks = lambda chunks: chunks         # already split by all_chunks()
         an.write_outputs = lambda data: None      # the output file is written once, by write()
-        for task in ("base", "impact"):
+        for task in ("base", "impact", "forecast"):
             an.use_task(task)
             {"submit": an.cmd_submit, "status": an.cmd_status, "collect": an.cmd_collect}[cmd](
                 client, argparse.Namespace(limit=0))
