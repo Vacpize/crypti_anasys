@@ -137,6 +137,39 @@ inertia = (P(t) − P(t−24h)) / Σ |зміна ціни за кожні 30 х�
 
 ### 4.2 Архітектура і навчання ([ft_train.py](ft_train.py))
 
+Шлях одного заголовка під час навчання (бірюзові блоки навчаються, сірі заморожені або є даними):
+
+```mermaid
+flowchart TB
+    IN["Заголовок новини<br/><small>A: лише текст · B: текст + розмітка</small>"]
+    TOK["Токенізатор<br/><small>до 128 (A) або 256 (B) токенів</small>"]
+    subgraph LM["Мовна модель: Qwen3.5 · Gemma 4 · FinBERT · ModernBERT"]
+        direction LR
+        W["Ваги моделі<br/><small>заморожені при LoRA</small>"]
+        LORA["LoRA-адаптери<br/><small>r = 16, ~1% ваг</small>"]
+    end
+    VEC["Вектор останнього токена<br/><small>енкодери: токен CLS</small>"]
+    HEAD["Лінійна голова<br/><small>9 чисел = 3 активи × 3 класи</small>"]
+    BTC["BTC<br/><small>down · flat · up</small>"]
+    ETH["ETH<br/><small>down · flat · up</small>"]
+    GOLD["Золото<br/><small>down · flat · up</small>"]
+    LOSS["Cross-entropy з мітками<br/><small>порожні мітки ігноруються</small>"]
+    OPT["AdamW, батч 32<br/><small>val кожні 250 кроків, стоп після 4 без покращення</small>"]
+
+    IN --> TOK --> LM --> VEC --> HEAD
+    HEAD --> BTC & ETH & GOLD
+    BTC & ETH & GOLD --> LOSS --> OPT
+    OPT -. оновлення ваг .-> LORA
+    OPT -. оновлення ваг .-> HEAD
+
+    classDef train fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    classDef frozen fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+    class LORA,HEAD train
+    class W frozen
+```
+
+FinBERT і ModernBERT навчались повністю: там оновлюються всі ваги моделі, а не лише адаптери й голова.
+
 - Над мовною моделлю стоїть лінійний шар на 9 виходів: 3 активи × 3 класи. Модель класифікує,
   а не генерує текст.
 - Для FinBERT, ModernBERT і Qwen використано стандартний `AutoModelForSequenceClassification`.
@@ -168,6 +201,31 @@ inertia = (P(t) − P(t−24h)) / Σ |зміна ціни за кожні 30 х�
 - **Перевірка дати моделі.** Для кожної моделі записано дату виходу. Усі вийшли до початку test,
   тож про тестові ціни вони знати не могли.
 
+**LoRA в одному лінійному шарі.** Вхід `x` іде двома шляхами: через велику заморожену матрицю `W`
+і через дві тонкі навчувані матриці `A` (16 × d) та `B` (d × 16). Їхній результат множиться на
+`α / r = 32 / 16 = 2` і додається: `h = W·x + 2 · B·A·x`. `B` на старті нульова, тож до першого кроку
+модель працює як базова. Таку пару отримує кожен лінійний шар моделі (`all-linear`): проєкції запиту,
+ключа, значення й виходу в увазі та `gate` / `up` / `down` у блоці MLP.
+
+```mermaid
+flowchart LR
+    X(["x"])
+    W["W: d × d<br/><small>заморожена, bf16</small>"]
+    A["A: 16 × d<br/><small>навчається</small>"]
+    B["B: d × 16<br/><small>старт = 0</small>"]
+    S["× α/r = 2"]
+    SUM(("+"))
+    H(["h"])
+    X --> W --> SUM
+    X --> A --> B --> S --> SUM
+    SUM --> H
+
+    classDef train fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    classDef frozen fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+    class A,B train
+    class W frozen
+```
+
 ### 4.3 Zero-shot ([ft_zeroshot.py](ft_zeroshot.py))
 
 - Qwen3.8-27B (квантизована NVFP4) працювала через vLLM, без навчання.
@@ -189,6 +247,20 @@ inertia = (P(t) − P(t−24h)) / Σ |зміна ціни за кожні 30 х�
 ---
 
 ## 5. Як оцінювали ([ft_common.py](ft_common.py))
+
+```mermaid
+flowchart TB
+    P["Ймовірності кожної новини<br/><small>P(down), P(flat), P(up) для 3 активів</small>"]
+    D["Середнє за день<br/><small>усі новини дня важать однаково</small>"]
+    SIG["Сигнал дня<br/><small>P(up) − P(down)</small>"]
+    THR{"Сигнал більший за поріг?<br/><small>поріг = медіана сигналу на val</small>"}
+    UP["вгору"]
+    DOWN["вниз"]
+    FACT["Порівняння з фактичним рухом<br/><small>дні з 92, біноміальний p, Спірмен</small>"]
+    P --> D --> SIG --> THR
+    THR -- так --> UP --> FACT
+    THR -- ні --> DOWN --> FACT
+```
 
 1. **Прогноз дня.** Ймовірності всіх новин дня усереднюються, і з них виходить сигнал `P(up) − P(down)`.
 2. **Центроване правило.** Модель може мати сталий нахил, наприклад завжди трохи «за падіння».
