@@ -1,0 +1,1422 @@
+{
+ "verdict": {
+  "election/gold": {
+   "main": true,
+   "p_holm": 1,
+   "correct": 21,
+   "best_simple_rule": 27,
+   "spearman": -0.099,
+   "success": false
+  },
+  "election/btc": {
+   "main": true,
+   "p_holm": 1,
+   "correct": 26,
+   "best_simple_rule": 34,
+   "spearman": -0.212,
+   "success": false
+  },
+  "election/eth": {
+   "main": true,
+   "p_holm": 1,
+   "correct": 26,
+   "best_simple_rule": 34,
+   "spearman": -0.145,
+   "success": false
+  },
+  "inauguration/btc": {
+   "main": false,
+   "p_holm": 1,
+   "correct": 26,
+   "best_simple_rule": 36,
+   "spearman": -0.069,
+   "success": false
+  },
+  "inauguration/gold": {
+   "main": false,
+   "p_holm": 1,
+   "correct": 16,
+   "best_simple_rule": 26,
+   "spearman": -0.481,
+   "success": false
+  },
+  "inauguration/eth": {
+   "main": false,
+   "p_holm": 1,
+   "correct": 23,
+   "best_simple_rule": 31,
+   "spearman": -0.126,
+   "success": false
+  }
+ },
+ "runs": {
+  "election/all/btc": {
+   "base_days": 2394,
+   "base_last_outcome": "2024-08-05",
+   "check_days": 61,
+   "check": [
+    "2024-08-05",
+    "2024-10-04"
+   ],
+   "headlines_base": 49728,
+   "headlines_check": 923,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.087,
+     "days": 61,
+     "correct": 25,
+     "accuracy": 0.41,
+     "p": 0.9381,
+     "spearman": -0.064,
+     "ci95": [
+      -0.329,
+      0.167
+     ],
+     "size_spearman": -0.139
+    },
+    {
+     "method": "news_day",
+     "k": 50,
+     "val_spearman": 0.07,
+     "days": 61,
+     "correct": 26,
+     "accuracy": 0.426,
+     "p": 0.9,
+     "spearman": 0.05,
+     "ci95": [
+      -0.321,
+      0.345
+     ],
+     "size_spearman": -0.007
+    },
+    {
+     "method": "news_day_trend",
+     "k": 50,
+     "val_spearman": 0.031,
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472,
+     "spearman": -0.125,
+     "ci95": [
+      -0.432,
+      0.224
+     ],
+     "size_spearman": -0.01
+    },
+    {
+     "method": "headline",
+     "k": 10,
+     "val_spearman": -0.062,
+     "days": 61,
+     "correct": 24,
+     "accuracy": 0.393,
+     "p": 0.9639,
+     "spearman": -0.093,
+     "ci95": [
+      -0.326,
+      0.141
+     ],
+     "size_spearman": -0.179
+    },
+    {
+     "method": "headline_trend",
+     "k": 50,
+     "val_spearman": 0.073,
+     "days": 61,
+     "correct": 26,
+     "accuracy": 0.426,
+     "p": 0.9,
+     "spearman": -0.212,
+     "ci95": [
+      -0.441,
+      0.082
+     ],
+     "size_spearman": -0.025
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 34,
+     "accuracy": 0.557,
+     "p": 0.2213
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.508,
+    0.623
+   ],
+   "vol10_size_spearman": 0.165
+  },
+  "election/after_first_term/btc": {
+   "base_days": 1286,
+   "base_last_outcome": "2024-08-05",
+   "check_days": 61,
+   "check": [
+    "2024-08-05",
+    "2024-10-04"
+   ],
+   "headlines_base": 33837,
+   "headlines_check": 923,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.04,
+     "days": 61,
+     "correct": 24,
+     "accuracy": 0.393,
+     "p": 0.9639,
+     "spearman": -0.005,
+     "ci95": [
+      -0.253,
+      0.245
+     ],
+     "size_spearman": -0.082
+    },
+    {
+     "method": "news_day",
+     "k": 50,
+     "val_spearman": 0.001,
+     "days": 61,
+     "correct": 28,
+     "accuracy": 0.459,
+     "p": 0.7787,
+     "spearman": 0.093,
+     "ci95": [
+      -0.147,
+      0.293
+     ],
+     "size_spearman": -0.1
+    },
+    {
+     "method": "news_day_trend",
+     "k": 50,
+     "val_spearman": -0.016,
+     "days": 61,
+     "correct": 30,
+     "accuracy": 0.492,
+     "p": 0.6009,
+     "spearman": -0.077,
+     "ci95": [
+      -0.382,
+      0.21
+     ],
+     "size_spearman": -0.123
+    },
+    {
+     "method": "headline",
+     "k": 50,
+     "val_spearman": 0.025,
+     "days": 61,
+     "correct": 34,
+     "accuracy": 0.557,
+     "p": 0.2213,
+     "spearman": -0.007,
+     "ci95": [
+      -0.168,
+      0.16
+     ],
+     "size_spearman": -0.032
+    },
+    {
+     "method": "headline_trend",
+     "k": 50,
+     "val_spearman": 0.043,
+     "days": 61,
+     "correct": 30,
+     "accuracy": 0.492,
+     "p": 0.6009,
+     "spearman": -0.23,
+     "ci95": [
+      -0.458,
+      0.046
+     ],
+     "size_spearman": 0.074
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 34,
+     "accuracy": 0.557,
+     "p": 0.2213
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.508,
+    0.623
+   ],
+   "vol10_size_spearman": 0.165
+  },
+  "inauguration/all/btc": {
+   "base_days": 2470,
+   "base_last_outcome": "2024-10-20",
+   "check_days": 61,
+   "check": [
+    "2024-10-20",
+    "2024-12-19"
+   ],
+   "headlines_base": 50853,
+   "headlines_check": 978,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.085,
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472,
+     "spearman": -0.165,
+     "ci95": [
+      -0.392,
+      0.087
+     ],
+     "size_spearman": 0.102
+    },
+    {
+     "method": "news_day",
+     "k": 50,
+     "val_spearman": 0.056,
+     "days": 61,
+     "correct": 25,
+     "accuracy": 0.41,
+     "p": 0.9381,
+     "spearman": -0.124,
+     "ci95": [
+      -0.358,
+      0.078
+     ],
+     "size_spearman": 0.003
+    },
+    {
+     "method": "news_day_trend",
+     "k": 10,
+     "val_spearman": -0.006,
+     "days": 61,
+     "correct": 37,
+     "accuracy": 0.607,
+     "p": 0.0619,
+     "spearman": 0.21,
+     "ci95": [
+      -0.07,
+      0.477
+     ],
+     "size_spearman": 0.085
+    },
+    {
+     "method": "headline",
+     "k": 10,
+     "val_spearman": -0.027,
+     "days": 61,
+     "correct": 24,
+     "accuracy": 0.393,
+     "p": 0.9639,
+     "spearman": -0.215,
+     "ci95": [
+      -0.448,
+      0.07
+     ],
+     "size_spearman": -0.043
+    },
+    {
+     "method": "headline_trend",
+     "k": 50,
+     "val_spearman": -0.015,
+     "days": 61,
+     "correct": 26,
+     "accuracy": 0.426,
+     "p": 0.9,
+     "spearman": -0.069,
+     "ci95": [
+      -0.343,
+      0.123
+     ],
+     "size_spearman": 0.106
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 36,
+     "accuracy": 0.59,
+     "p": 0.1
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 25,
+     "accuracy": 0.41,
+     "p": 0.9381
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 33,
+     "accuracy": 0.541,
+     "p": 0.3045
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.508,
+    0.623
+   ],
+   "vol10_size_spearman": 0.052
+  },
+  "inauguration/after_first_term/btc": {
+   "base_days": 1362,
+   "base_last_outcome": "2024-10-20",
+   "check_days": 61,
+   "check": [
+    "2024-10-20",
+    "2024-12-19"
+   ],
+   "headlines_base": 34962,
+   "headlines_check": 978,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 25,
+     "val_spearman": 0.068,
+     "days": 61,
+     "correct": 34,
+     "accuracy": 0.557,
+     "p": 0.2213,
+     "spearman": 0.04,
+     "ci95": [
+      -0.213,
+      0.256
+     ],
+     "size_spearman": 0.051
+    },
+    {
+     "method": "news_day",
+     "k": 25,
+     "val_spearman": 0.064,
+     "days": 61,
+     "correct": 35,
+     "accuracy": 0.574,
+     "p": 0.1528,
+     "spearman": 0.046,
+     "ci95": [
+      -0.201,
+      0.276
+     ],
+     "size_spearman": 0.208
+    },
+    {
+     "method": "news_day_trend",
+     "k": 25,
+     "val_spearman": -0.022,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": -0.088,
+     "ci95": [
+      -0.311,
+      0.106
+     ],
+     "size_spearman": 0.059
+    },
+    {
+     "method": "headline",
+     "k": 50,
+     "val_spearman": 0.031,
+     "days": 61,
+     "correct": 32,
+     "accuracy": 0.525,
+     "p": 0.3991,
+     "spearman": -0.102,
+     "ci95": [
+      -0.291,
+      0.112
+     ],
+     "size_spearman": 0.109
+    },
+    {
+     "method": "headline_trend",
+     "k": 10,
+     "val_spearman": -0.002,
+     "days": 61,
+     "correct": 30,
+     "accuracy": 0.492,
+     "p": 0.6009,
+     "spearman": -0.035,
+     "ci95": [
+      -0.306,
+      0.278
+     ],
+     "size_spearman": 0.201
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 36,
+     "accuracy": 0.59,
+     "p": 0.1
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 25,
+     "accuracy": 0.41,
+     "p": 0.9381
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 33,
+     "accuracy": 0.541,
+     "p": 0.3045
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.508,
+    0.623
+   ],
+   "vol10_size_spearman": 0.052
+  },
+  "election/all/eth": {
+   "base_days": 2394,
+   "base_last_outcome": "2024-08-05",
+   "check_days": 61,
+   "check": [
+    "2024-08-05",
+    "2024-10-04"
+   ],
+   "headlines_base": 49728,
+   "headlines_check": 923,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.007,
+     "days": 61,
+     "correct": 37,
+     "accuracy": 0.607,
+     "p": 0.0619,
+     "spearman": 0.098,
+     "ci95": [
+      -0.352,
+      0.438
+     ],
+     "size_spearman": 0.308
+    },
+    {
+     "method": "news_day",
+     "k": 50,
+     "val_spearman": 0.05,
+     "days": 61,
+     "correct": 33,
+     "accuracy": 0.541,
+     "p": 0.3045,
+     "spearman": 0.1,
+     "ci95": [
+      -0.314,
+      0.407
+     ],
+     "size_spearman": -0.27
+    },
+    {
+     "method": "news_day_trend",
+     "k": 50,
+     "val_spearman": -0.019,
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472,
+     "spearman": -0.104,
+     "ci95": [
+      -0.393,
+      0.188
+     ],
+     "size_spearman": 0.057
+    },
+    {
+     "method": "headline",
+     "k": 10,
+     "val_spearman": -0.03,
+     "days": 61,
+     "correct": 28,
+     "accuracy": 0.459,
+     "p": 0.7787,
+     "spearman": -0.105,
+     "ci95": [
+      -0.369,
+      0.245
+     ],
+     "size_spearman": -0.137
+    },
+    {
+     "method": "headline_trend",
+     "k": 50,
+     "val_spearman": 0.079,
+     "days": 61,
+     "correct": 26,
+     "accuracy": 0.426,
+     "p": 0.9,
+     "spearman": -0.145,
+     "ci95": [
+      -0.378,
+      0.091
+     ],
+     "size_spearman": 0.082
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 34,
+     "accuracy": 0.557,
+     "p": 0.2213
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 31,
+     "accuracy": 0.508,
+     "p": 0.5
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.508,
+    0.623
+   ],
+   "vol10_size_spearman": 0.113
+  },
+  "election/after_first_term/eth": {
+   "base_days": 1286,
+   "base_last_outcome": "2024-08-05",
+   "check_days": 61,
+   "check": [
+    "2024-08-05",
+    "2024-10-04"
+   ],
+   "headlines_base": 33837,
+   "headlines_check": 923,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": -0.021,
+     "days": 61,
+     "correct": 37,
+     "accuracy": 0.607,
+     "p": 0.0619,
+     "spearman": 0.32,
+     "ci95": [
+      0.037,
+      0.525
+     ],
+     "size_spearman": 0.229
+    },
+    {
+     "method": "news_day",
+     "k": 50,
+     "val_spearman": 0.035,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": 0.051,
+     "ci95": [
+      -0.157,
+      0.214
+     ],
+     "size_spearman": -0.075
+    },
+    {
+     "method": "news_day_trend",
+     "k": 10,
+     "val_spearman": -0.008,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": -0.013,
+     "ci95": [
+      -0.201,
+      0.237
+     ],
+     "size_spearman": 0.065
+    },
+    {
+     "method": "headline",
+     "k": 50,
+     "val_spearman": 0.016,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": -0.123,
+     "ci95": [
+      -0.298,
+      0.1
+     ],
+     "size_spearman": -0.047
+    },
+    {
+     "method": "headline_trend",
+     "k": 50,
+     "val_spearman": 0.036,
+     "days": 61,
+     "correct": 25,
+     "accuracy": 0.41,
+     "p": 0.9381,
+     "spearman": -0.185,
+     "ci95": [
+      -0.44,
+      0.026
+     ],
+     "size_spearman": 0.031
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 34,
+     "accuracy": 0.557,
+     "p": 0.2213
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 31,
+     "accuracy": 0.508,
+     "p": 0.5
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.492,
+    0.623
+   ],
+   "vol10_size_spearman": 0.113
+  },
+  "inauguration/all/eth": {
+   "base_days": 2470,
+   "base_last_outcome": "2024-10-20",
+   "check_days": 61,
+   "check": [
+    "2024-10-20",
+    "2024-12-19"
+   ],
+   "headlines_base": 50853,
+   "headlines_check": 978,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 50,
+     "val_spearman": 0.025,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": -0.045,
+     "ci95": [
+      -0.324,
+      0.186
+     ],
+     "size_spearman": 0.166
+    },
+    {
+     "method": "news_day",
+     "k": 25,
+     "val_spearman": 0.058,
+     "days": 61,
+     "correct": 22,
+     "accuracy": 0.361,
+     "p": 0.9898,
+     "spearman": -0.181,
+     "ci95": [
+      -0.358,
+      0.027
+     ],
+     "size_spearman": -0.008
+    },
+    {
+     "method": "news_day_trend",
+     "k": 25,
+     "val_spearman": -0.053,
+     "days": 61,
+     "correct": 24,
+     "accuracy": 0.393,
+     "p": 0.9639,
+     "spearman": 0.048,
+     "ci95": [
+      -0.192,
+      0.251
+     ],
+     "size_spearman": 0.247
+    },
+    {
+     "method": "headline",
+     "k": 10,
+     "val_spearman": -0.012,
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472,
+     "spearman": -0.088,
+     "ci95": [
+      -0.283,
+      0.139
+     ],
+     "size_spearman": 0.184
+    },
+    {
+     "method": "headline_trend",
+     "k": 10,
+     "val_spearman": 0.029,
+     "days": 61,
+     "correct": 23,
+     "accuracy": 0.377,
+     "p": 0.9802,
+     "spearman": -0.126,
+     "ci95": [
+      -0.45,
+      0.115
+     ],
+     "size_spearman": 0.123
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 30,
+     "accuracy": 0.492,
+     "p": 0.6009
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 31,
+     "accuracy": 0.508,
+     "p": 0.5
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    }
+   },
+   "random_moments_accuracy": [
+    0.377,
+    0.508,
+    0.623
+   ],
+   "vol10_size_spearman": -0.003
+  },
+  "inauguration/after_first_term/eth": {
+   "base_days": 1362,
+   "base_last_outcome": "2024-10-20",
+   "check_days": 61,
+   "check": [
+    "2024-10-20",
+    "2024-12-19"
+   ],
+   "headlines_base": 34962,
+   "headlines_check": 978,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.039,
+     "days": 61,
+     "correct": 32,
+     "accuracy": 0.525,
+     "p": 0.3991,
+     "spearman": -0.114,
+     "ci95": [
+      -0.346,
+      0.148
+     ],
+     "size_spearman": 0.059
+    },
+    {
+     "method": "news_day",
+     "k": 25,
+     "val_spearman": 0.036,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": -0.082,
+     "ci95": [
+      -0.326,
+      0.183
+     ],
+     "size_spearman": 0.051
+    },
+    {
+     "method": "news_day_trend",
+     "k": 10,
+     "val_spearman": -0.006,
+     "days": 61,
+     "correct": 29,
+     "accuracy": 0.475,
+     "p": 0.6955,
+     "spearman": 0.044,
+     "ci95": [
+      -0.273,
+      0.379
+     ],
+     "size_spearman": 0.179
+    },
+    {
+     "method": "headline",
+     "k": 50,
+     "val_spearman": -0.021,
+     "days": 61,
+     "correct": 30,
+     "accuracy": 0.492,
+     "p": 0.6009,
+     "spearman": -0.182,
+     "ci95": [
+      -0.395,
+      0.109
+     ],
+     "size_spearman": -0.066
+    },
+    {
+     "method": "headline_trend",
+     "k": 10,
+     "val_spearman": -0.013,
+     "days": 61,
+     "correct": 22,
+     "accuracy": 0.361,
+     "p": 0.9898,
+     "spearman": -0.177,
+     "ci95": [
+      -0.433,
+      0.058
+     ],
+     "size_spearman": 0.109
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 61,
+     "correct": 30,
+     "accuracy": 0.492,
+     "p": 0.6009
+    },
+    "always_down": {
+     "days": 61,
+     "correct": 31,
+     "accuracy": 0.508,
+     "p": 0.5
+    },
+    "trend_1w_goes_on": {
+     "days": 61,
+     "correct": 27,
+     "accuracy": 0.443,
+     "p": 0.8472
+    }
+   },
+   "random_moments_accuracy": [
+    0.361,
+    0.492,
+    0.623
+   ],
+   "vol10_size_spearman": -0.003
+  },
+  "election/all/gold": {
+   "base_days": 1922,
+   "base_last_outcome": "2024-08-05",
+   "check_days": 45,
+   "check": [
+    "2024-08-05",
+    "2024-10-04"
+   ],
+   "headlines_base": 65954,
+   "headlines_check": 1468,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.074,
+     "days": 44,
+     "correct": 16,
+     "accuracy": 0.364,
+     "p": 0.9756,
+     "spearman": -0.261,
+     "ci95": [
+      -0.461,
+      -0.023
+     ],
+     "size_spearman": -0.263
+    },
+    {
+     "method": "news_day",
+     "k": 25,
+     "val_spearman": 0.049,
+     "days": 44,
+     "correct": 20,
+     "accuracy": 0.455,
+     "p": 0.7743,
+     "spearman": -0.114,
+     "ci95": [
+      -0.447,
+      0.188
+     ],
+     "size_spearman": -0.031
+    },
+    {
+     "method": "news_day_trend",
+     "k": 25,
+     "val_spearman": 0.019,
+     "days": 44,
+     "correct": 27,
+     "accuracy": 0.614,
+     "p": 0.0871,
+     "spearman": 0.084,
+     "ci95": [
+      -0.165,
+      0.358
+     ],
+     "size_spearman": -0.129
+    },
+    {
+     "method": "headline",
+     "k": 10,
+     "val_spearman": 0.121,
+     "days": 44,
+     "correct": 16,
+     "accuracy": 0.364,
+     "p": 0.9756,
+     "spearman": -0.244,
+     "ci95": [
+      -0.472,
+      0.14
+     ],
+     "size_spearman": -0.163
+    },
+    {
+     "method": "headline_trend",
+     "k": 25,
+     "val_spearman": -0.004,
+     "days": 44,
+     "correct": 21,
+     "accuracy": 0.477,
+     "p": 0.6742,
+     "spearman": -0.099,
+     "ci95": [
+      -0.474,
+      0.288
+     ],
+     "size_spearman": -0.239
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 44,
+     "correct": 27,
+     "accuracy": 0.614,
+     "p": 0.0871
+    },
+    "always_down": {
+     "days": 44,
+     "correct": 17,
+     "accuracy": 0.386,
+     "p": 0.9519
+    },
+    "trend_1w_goes_on": {
+     "days": 44,
+     "correct": 24,
+     "accuracy": 0.545,
+     "p": 0.3258
+    }
+   },
+   "random_moments_accuracy": [
+    0.364,
+    0.5,
+    0.659
+   ],
+   "vol10_size_spearman": 0.167
+  },
+  "election/after_first_term/gold": {
+   "base_days": 923,
+   "base_last_outcome": "2024-08-05",
+   "check_days": 45,
+   "check": [
+    "2024-08-05",
+    "2024-10-04"
+   ],
+   "headlines_base": 42107,
+   "headlines_check": 1468,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 50,
+     "val_spearman": 0.039,
+     "days": 44,
+     "correct": 22,
+     "accuracy": 0.5,
+     "p": 0.5598,
+     "spearman": -0.13,
+     "ci95": [
+      -0.385,
+      0.199
+     ],
+     "size_spearman": -0.152
+    },
+    {
+     "method": "news_day",
+     "k": 10,
+     "val_spearman": 0.106,
+     "days": 44,
+     "correct": 22,
+     "accuracy": 0.5,
+     "p": 0.5598,
+     "spearman": -0.005,
+     "ci95": [
+      -0.304,
+      0.293
+     ],
+     "size_spearman": -0.06
+    },
+    {
+     "method": "news_day_trend",
+     "k": 50,
+     "val_spearman": 0.022,
+     "days": 44,
+     "correct": 25,
+     "accuracy": 0.568,
+     "p": 0.2257,
+     "spearman": 0.013,
+     "ci95": [
+      -0.369,
+      0.398
+     ],
+     "size_spearman": -0.206
+    },
+    {
+     "method": "headline",
+     "k": 50,
+     "val_spearman": 0.007,
+     "days": 44,
+     "correct": 23,
+     "accuracy": 0.523,
+     "p": 0.4402,
+     "spearman": -0.01,
+     "ci95": [
+      -0.221,
+      0.19
+     ],
+     "size_spearman": 0.204
+    },
+    {
+     "method": "headline_trend",
+     "k": 10,
+     "val_spearman": 0.03,
+     "days": 44,
+     "correct": 20,
+     "accuracy": 0.455,
+     "p": 0.7743,
+     "spearman": -0.067,
+     "ci95": [
+      -0.395,
+      0.272
+     ],
+     "size_spearman": -0.169
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 44,
+     "correct": 27,
+     "accuracy": 0.614,
+     "p": 0.0871
+    },
+    "always_down": {
+     "days": 44,
+     "correct": 17,
+     "accuracy": 0.386,
+     "p": 0.9519
+    },
+    "trend_1w_goes_on": {
+     "days": 44,
+     "correct": 24,
+     "accuracy": 0.545,
+     "p": 0.3258
+    }
+   },
+   "random_moments_accuracy": [
+    0.341,
+    0.5,
+    0.636
+   ],
+   "vol10_size_spearman": 0.167
+  },
+  "inauguration/all/gold": {
+   "base_days": 1976,
+   "base_last_outcome": "2024-10-18",
+   "check_days": 44,
+   "check": [
+    "2024-10-21",
+    "2024-12-19"
+   ],
+   "headlines_base": 67686,
+   "headlines_check": 1605,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 10,
+     "val_spearman": 0.039,
+     "days": 44,
+     "correct": 17,
+     "accuracy": 0.386,
+     "p": 0.9519,
+     "spearman": -0.056,
+     "ci95": [
+      -0.279,
+      0.15
+     ],
+     "size_spearman": 0.0
+    },
+    {
+     "method": "news_day",
+     "k": 50,
+     "val_spearman": 0.059,
+     "days": 44,
+     "correct": 14,
+     "accuracy": 0.318,
+     "p": 0.9952,
+     "spearman": -0.23,
+     "ci95": [
+      -0.509,
+      0.158
+     ],
+     "size_spearman": 0.084
+    },
+    {
+     "method": "news_day_trend",
+     "k": 25,
+     "val_spearman": 0.015,
+     "days": 44,
+     "correct": 15,
+     "accuracy": 0.341,
+     "p": 0.9887,
+     "spearman": -0.143,
+     "ci95": [
+      -0.435,
+      0.217
+     ],
+     "size_spearman": 0.174
+    },
+    {
+     "method": "headline",
+     "k": 10,
+     "val_spearman": 0.08,
+     "days": 44,
+     "correct": 24,
+     "accuracy": 0.545,
+     "p": 0.3258,
+     "spearman": -0.057,
+     "ci95": [
+      -0.348,
+      0.163
+     ],
+     "size_spearman": 0.073
+    },
+    {
+     "method": "headline_trend",
+     "k": 25,
+     "val_spearman": -0.028,
+     "days": 44,
+     "correct": 16,
+     "accuracy": 0.364,
+     "p": 0.9756,
+     "spearman": -0.481,
+     "ci95": [
+      -0.71,
+      -0.226
+     ],
+     "size_spearman": 0.152
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 44,
+     "correct": 20,
+     "accuracy": 0.455,
+     "p": 0.7743
+    },
+    "always_down": {
+     "days": 44,
+     "correct": 24,
+     "accuracy": 0.545,
+     "p": 0.3258
+    },
+    "trend_1w_goes_on": {
+     "days": 44,
+     "correct": 26,
+     "accuracy": 0.591,
+     "p": 0.1456
+    }
+   },
+   "random_moments_accuracy": [
+    0.341,
+    0.5,
+    0.636
+   ],
+   "vol10_size_spearman": 0.063
+  },
+  "inauguration/after_first_term/gold": {
+   "base_days": 977,
+   "base_last_outcome": "2024-10-18",
+   "check_days": 44,
+   "check": [
+    "2024-10-21",
+    "2024-12-19"
+   ],
+   "headlines_base": 43839,
+   "headlines_check": 1605,
+   "methods": [
+    {
+     "method": "trend",
+     "k": 25,
+     "val_spearman": 0.038,
+     "days": 44,
+     "correct": 20,
+     "accuracy": 0.455,
+     "p": 0.7743,
+     "spearman": -0.039,
+     "ci95": [
+      -0.24,
+      0.287
+     ],
+     "size_spearman": 0.184
+    },
+    {
+     "method": "news_day",
+     "k": 10,
+     "val_spearman": 0.101,
+     "days": 44,
+     "correct": 15,
+     "accuracy": 0.341,
+     "p": 0.9887,
+     "spearman": -0.342,
+     "ci95": [
+      -0.489,
+      -0.213
+     ],
+     "size_spearman": 0.192
+    },
+    {
+     "method": "news_day_trend",
+     "k": 10,
+     "val_spearman": 0.001,
+     "days": 44,
+     "correct": 21,
+     "accuracy": 0.477,
+     "p": 0.6742,
+     "spearman": -0.252,
+     "ci95": [
+      -0.428,
+      0.088
+     ],
+     "size_spearman": 0.146
+    },
+    {
+     "method": "headline",
+     "k": 25,
+     "val_spearman": -0.007,
+     "days": 44,
+     "correct": 18,
+     "accuracy": 0.409,
+     "p": 0.9129,
+     "spearman": -0.188,
+     "ci95": [
+      -0.471,
+      0.169
+     ],
+     "size_spearman": -0.015
+    },
+    {
+     "method": "headline_trend",
+     "k": 10,
+     "val_spearman": 0.002,
+     "days": 44,
+     "correct": 20,
+     "accuracy": 0.455,
+     "p": 0.7743,
+     "spearman": -0.32,
+     "ci95": [
+      -0.567,
+      0.036
+     ],
+     "size_spearman": 0.315
+    }
+   ],
+   "simple_rules": {
+    "always_up": {
+     "days": 44,
+     "correct": 20,
+     "accuracy": 0.455,
+     "p": 0.7743
+    },
+    "always_down": {
+     "days": 44,
+     "correct": 24,
+     "accuracy": 0.545,
+     "p": 0.3258
+    },
+    "trend_1w_goes_on": {
+     "days": 44,
+     "correct": 26,
+     "accuracy": 0.591,
+     "p": 0.1456
+    }
+   },
+   "random_moments_accuracy": [
+    0.341,
+    0.5,
+    0.637
+   ],
+   "vol10_size_spearman": 0.063
+  }
+ }
+}

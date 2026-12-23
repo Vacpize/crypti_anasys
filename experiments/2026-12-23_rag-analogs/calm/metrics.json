@@ -1,0 +1,1608 @@
+{
+ "verdict": {
+  "gold": {
+   "days": 160,
+   "correct": 83,
+   "accuracy": 0.519,
+   "p": 0.3464,
+   "spearman": 0.024,
+   "ci95": [
+    -0.145,
+    0.189
+   ],
+   "size_spearman": 0.039,
+   "p_holm": 1,
+   "best_simple_rule": 89,
+   "by_year": {
+    "2022": {
+     "days": 29,
+     "correct": 12,
+     "accuracy": 0.414,
+     "p": 0.8675
+    },
+    "2023": {
+     "days": 77,
+     "correct": 38,
+     "accuracy": 0.494,
+     "p": 0.5901
+    },
+    "2024": {
+     "days": 54,
+     "correct": 33,
+     "accuracy": 0.611,
+     "p": 0.0668
+    }
+   },
+   "success": false
+  },
+  "btc": {
+   "days": 250,
+   "correct": 118,
+   "accuracy": 0.472,
+   "p": 0.8286,
+   "spearman": 0.039,
+   "ci95": [
+    -0.105,
+    0.176
+   ],
+   "size_spearman": 0.14,
+   "p_holm": 1,
+   "best_simple_rule": 129,
+   "by_year": {
+    "2022": {
+     "days": 52,
+     "correct": 26,
+     "accuracy": 0.5,
+     "p": 0.5551
+    },
+    "2023": {
+     "days": 175,
+     "correct": 80,
+     "accuracy": 0.457,
+     "p": 0.8868
+    },
+    "2024": {
+     "days": 23,
+     "correct": 12,
+     "accuracy": 0.522,
+     "p": 0.5
+    }
+   },
+   "success": false
+  },
+  "eth": {
+   "days": 340,
+   "correct": 149,
+   "accuracy": 0.438,
+   "p": 0.9902,
+   "spearman": -0.106,
+   "ci95": [
+    -0.195,
+    -0.012
+   ],
+   "size_spearman": 0.054,
+   "p_holm": 1,
+   "best_simple_rule": 170,
+   "by_year": {
+    "2022": {
+     "days": 37,
+     "correct": 16,
+     "accuracy": 0.432,
+     "p": 0.838
+    },
+    "2023": {
+     "days": 277,
+     "correct": 123,
+     "accuracy": 0.444,
+     "p": 0.9728
+    },
+    "2024": {
+     "days": 26,
+     "correct": 10,
+     "accuracy": 0.385,
+     "p": 0.9157
+    }
+   },
+   "success": false
+  }
+ },
+ "runs": {
+  "wide/btc": {
+   "base_days_first_window": 584,
+   "methods": {
+    "trend": {
+     "days": 338,
+     "correct": 154,
+     "accuracy": 0.456,
+     "p": 0.9542,
+     "spearman": -0.02,
+     "ci95": [
+      -0.144,
+      0.105
+     ],
+     "size_spearman": 0.123
+    },
+    "news_day": {
+     "days": 338,
+     "correct": 186,
+     "accuracy": 0.55,
+     "p": 0.0363,
+     "spearman": 0.053,
+     "ci95": [
+      -0.068,
+      0.168
+     ],
+     "size_spearman": -0.06
+    },
+    "news_day_trend": {
+     "days": 338,
+     "correct": 170,
+     "accuracy": 0.503,
+     "p": 0.4783,
+     "spearman": 0.024,
+     "ci95": [
+      -0.096,
+      0.14
+     ],
+     "size_spearman": 0.077
+    },
+    "headline": {
+     "days": 338,
+     "correct": 175,
+     "accuracy": 0.518,
+     "p": 0.2748,
+     "spearman": 0.082,
+     "ci95": [
+      -0.036,
+      0.198
+     ],
+     "size_spearman": 0.098
+    },
+    "headline_trend": {
+     "days": 338,
+     "correct": 164,
+     "accuracy": 0.485,
+     "p": 0.7252,
+     "spearman": 0.005,
+     "ci95": [
+      -0.117,
+      0.13
+     ],
+     "size_spearman": 0.077
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 338,
+     "correct": 160,
+     "accuracy": 0.473,
+     "p": 0.8493,
+     "spearman": -0.059,
+     "ci95": [
+      -0.191,
+      0.066
+     ],
+     "size_spearman": 0.162
+    },
+    "news_day": {
+     "days": 338,
+     "correct": 186,
+     "accuracy": 0.55,
+     "p": 0.0363,
+     "spearman": 0.028,
+     "ci95": [
+      -0.087,
+      0.139
+     ],
+     "size_spearman": 0.061
+    },
+    "news_day_trend": {
+     "days": 338,
+     "correct": 184,
+     "accuracy": 0.544,
+     "p": 0.0573,
+     "spearman": 0.089,
+     "ci95": [
+      -0.019,
+      0.192
+     ],
+     "size_spearman": 0.055
+    },
+    "headline": {
+     "days": 338,
+     "correct": 182,
+     "accuracy": 0.538,
+     "p": 0.0869,
+     "spearman": -0.035,
+     "ci95": [
+      -0.139,
+      0.067
+     ],
+     "size_spearman": 0.089
+    },
+    "headline_trend": {
+     "days": 338,
+     "correct": 180,
+     "accuracy": 0.533,
+     "p": 0.1267,
+     "spearman": 0.058,
+     "ci95": [
+      -0.063,
+      0.181
+     ],
+     "size_spearman": 0.127
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 338,
+     "correct": 157,
+     "accuracy": 0.464,
+     "p": 0.9131
+    },
+    "always_down": {
+     "days": 338,
+     "correct": 181,
+     "accuracy": 0.536,
+     "p": 0.1054
+    },
+    "trend_1w_goes_on": {
+     "days": 338,
+     "correct": 167,
+     "accuracy": 0.494,
+     "p": 0.6072
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 101,
+     "correct": 51,
+     "accuracy": 0.505,
+     "p": 0.5
+    },
+    "2023": {
+     "days": 205,
+     "correct": 99,
+     "accuracy": 0.483,
+     "p": 0.7118
+    },
+    "2024": {
+     "days": 32,
+     "correct": 14,
+     "accuracy": 0.438,
+     "p": 0.8115
+    }
+   }
+  },
+  "wide/eth": {
+   "base_days_first_window": 465,
+   "methods": {
+    "trend": {
+     "days": 408,
+     "correct": 211,
+     "accuracy": 0.517,
+     "p": 0.2599,
+     "spearman": -0.028,
+     "ci95": [
+      -0.144,
+      0.091
+     ],
+     "size_spearman": 0.167
+    },
+    "news_day": {
+     "days": 408,
+     "correct": 206,
+     "accuracy": 0.505,
+     "p": 0.441,
+     "spearman": 0.056,
+     "ci95": [
+      -0.034,
+      0.145
+     ],
+     "size_spearman": -0.039
+    },
+    "news_day_trend": {
+     "days": 408,
+     "correct": 199,
+     "accuracy": 0.488,
+     "p": 0.707,
+     "spearman": -0.035,
+     "ci95": [
+      -0.136,
+      0.058
+     ],
+     "size_spearman": 0.081
+    },
+    "headline": {
+     "days": 408,
+     "correct": 206,
+     "accuracy": 0.505,
+     "p": 0.441,
+     "spearman": 0.012,
+     "ci95": [
+      -0.072,
+      0.09
+     ],
+     "size_spearman": -0.024
+    },
+    "headline_trend": {
+     "days": 408,
+     "correct": 203,
+     "accuracy": 0.498,
+     "p": 0.559,
+     "spearman": -0.068,
+     "ci95": [
+      -0.164,
+      0.028
+     ],
+     "size_spearman": 0.068
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 408,
+     "correct": 220,
+     "accuracy": 0.539,
+     "p": 0.0624,
+     "spearman": 0.003,
+     "ci95": [
+      -0.097,
+      0.108
+     ],
+     "size_spearman": 0.162
+    },
+    "news_day": {
+     "days": 408,
+     "correct": 208,
+     "accuracy": 0.51,
+     "p": 0.3645,
+     "spearman": 0.033,
+     "ci95": [
+      -0.049,
+      0.115
+     ],
+     "size_spearman": 0.09
+    },
+    "news_day_trend": {
+     "days": 408,
+     "correct": 183,
+     "accuracy": 0.449,
+     "p": 0.9834,
+     "spearman": -0.07,
+     "ci95": [
+      -0.171,
+      0.023
+     ],
+     "size_spearman": 0.098
+    },
+    "headline": {
+     "days": 408,
+     "correct": 193,
+     "accuracy": 0.473,
+     "p": 0.8726,
+     "spearman": -0.073,
+     "ci95": [
+      -0.164,
+      0.023
+     ],
+     "size_spearman": 0.061
+    },
+    "headline_trend": {
+     "days": 408,
+     "correct": 221,
+     "accuracy": 0.542,
+     "p": 0.0511,
+     "spearman": 0.024,
+     "ci95": [
+      -0.07,
+      0.114
+     ],
+     "size_spearman": 0.125
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 408,
+     "correct": 203,
+     "accuracy": 0.498,
+     "p": 0.559
+    },
+    "always_down": {
+     "days": 408,
+     "correct": 205,
+     "accuracy": 0.502,
+     "p": 0.4803
+    },
+    "trend_1w_goes_on": {
+     "days": 408,
+     "correct": 201,
+     "accuracy": 0.493,
+     "p": 0.6355
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 62,
+     "correct": 32,
+     "accuracy": 0.516,
+     "p": 0.4495
+    },
+    "2023": {
+     "days": 305,
+     "correct": 154,
+     "accuracy": 0.505,
+     "p": 0.4544
+    },
+    "2024": {
+     "days": 41,
+     "correct": 17,
+     "accuracy": 0.415,
+     "p": 0.8945
+    }
+   }
+  },
+  "wide/gold": {
+   "base_days_first_window": 276,
+   "methods": {
+    "trend": {
+     "days": 236,
+     "correct": 125,
+     "accuracy": 0.53,
+     "p": 0.1987,
+     "spearman": 0.074,
+     "ci95": [
+      -0.075,
+      0.197
+     ],
+     "size_spearman": -0.057
+    },
+    "news_day": {
+     "days": 236,
+     "correct": 116,
+     "accuracy": 0.492,
+     "p": 0.6275,
+     "spearman": 0.055,
+     "ci95": [
+      -0.056,
+      0.169
+     ],
+     "size_spearman": 0.039
+    },
+    "news_day_trend": {
+     "days": 236,
+     "correct": 126,
+     "accuracy": 0.534,
+     "p": 0.1644,
+     "spearman": 0.063,
+     "ci95": [
+      -0.063,
+      0.188
+     ],
+     "size_spearman": -0.011
+    },
+    "headline": {
+     "days": 236,
+     "correct": 109,
+     "accuracy": 0.462,
+     "p": 0.892,
+     "spearman": -0.07,
+     "ci95": [
+      -0.192,
+      0.058
+     ],
+     "size_spearman": -0.131
+    },
+    "headline_trend": {
+     "days": 236,
+     "correct": 119,
+     "accuracy": 0.504,
+     "p": 0.4741,
+     "spearman": 0.076,
+     "ci95": [
+      -0.073,
+      0.207
+     ],
+     "size_spearman": -0.033
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 236,
+     "correct": 108,
+     "accuracy": 0.458,
+     "p": 0.9143,
+     "spearman": -0.069,
+     "ci95": [
+      -0.171,
+      0.03
+     ],
+     "size_spearman": 0.029
+    },
+    "news_day": {
+     "days": 236,
+     "correct": 120,
+     "accuracy": 0.508,
+     "p": 0.4226,
+     "spearman": 0.057,
+     "ci95": [
+      -0.069,
+      0.181
+     ],
+     "size_spearman": -0.018
+    },
+    "news_day_trend": {
+     "days": 236,
+     "correct": 111,
+     "accuracy": 0.47,
+     "p": 0.8356,
+     "spearman": 0.002,
+     "ci95": [
+      -0.147,
+      0.151
+     ],
+     "size_spearman": 0.106
+    },
+    "headline": {
+     "days": 236,
+     "correct": 115,
+     "accuracy": 0.487,
+     "p": 0.6756,
+     "spearman": 0.011,
+     "ci95": [
+      -0.117,
+      0.13
+     ],
+     "size_spearman": -0.117
+    },
+    "headline_trend": {
+     "days": 236,
+     "correct": 105,
+     "accuracy": 0.445,
+     "p": 0.9607,
+     "spearman": -0.095,
+     "ci95": [
+      -0.222,
+      0.033
+     ],
+     "size_spearman": 0.094
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 236,
+     "correct": 119,
+     "accuracy": 0.504,
+     "p": 0.4741
+    },
+    "always_down": {
+     "days": 236,
+     "correct": 117,
+     "accuracy": 0.496,
+     "p": 0.5774
+    },
+    "trend_1w_goes_on": {
+     "days": 236,
+     "correct": 133,
+     "accuracy": 0.564,
+     "p": 0.0294
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 43,
+     "correct": 15,
+     "accuracy": 0.349,
+     "p": 0.9842
+    },
+    "2023": {
+     "days": 107,
+     "correct": 62,
+     "accuracy": 0.579,
+     "p": 0.0608
+    },
+    "2024": {
+     "days": 86,
+     "correct": 42,
+     "accuracy": 0.488,
+     "p": 0.6267
+    }
+   }
+  },
+  "middle/btc": {
+   "base_days_first_window": 436,
+   "methods": {
+    "trend": {
+     "days": 250,
+     "correct": 130,
+     "accuracy": 0.52,
+     "p": 0.2847,
+     "spearman": 0.04,
+     "ci95": [
+      -0.094,
+      0.171
+     ],
+     "size_spearman": 0.098
+    },
+    "news_day": {
+     "days": 250,
+     "correct": 137,
+     "accuracy": 0.548,
+     "p": 0.0728,
+     "spearman": 0.084,
+     "ci95": [
+      -0.047,
+      0.215
+     ],
+     "size_spearman": -0.068
+    },
+    "news_day_trend": {
+     "days": 250,
+     "correct": 118,
+     "accuracy": 0.472,
+     "p": 0.8286,
+     "spearman": 0.048,
+     "ci95": [
+      -0.086,
+      0.172
+     ],
+     "size_spearman": -0.013
+    },
+    "headline": {
+     "days": 250,
+     "correct": 123,
+     "accuracy": 0.492,
+     "p": 0.624,
+     "spearman": 0.052,
+     "ci95": [
+      -0.099,
+      0.191
+     ],
+     "size_spearman": -0.074
+    },
+    "headline_trend": {
+     "days": 250,
+     "correct": 118,
+     "accuracy": 0.472,
+     "p": 0.8286,
+     "spearman": 0.039,
+     "ci95": [
+      -0.105,
+      0.176
+     ],
+     "size_spearman": 0.14
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 250,
+     "correct": 119,
+     "accuracy": 0.476,
+     "p": 0.7945,
+     "spearman": -0.027,
+     "ci95": [
+      -0.166,
+      0.11
+     ],
+     "size_spearman": 0.171
+    },
+    "news_day": {
+     "days": 250,
+     "correct": 134,
+     "accuracy": 0.536,
+     "p": 0.1411,
+     "spearman": 0.031,
+     "ci95": [
+      -0.113,
+      0.174
+     ],
+     "size_spearman": 0.068
+    },
+    "news_day_trend": {
+     "days": 250,
+     "correct": 136,
+     "accuracy": 0.544,
+     "p": 0.092,
+     "spearman": 0.095,
+     "ci95": [
+      -0.037,
+      0.223
+     ],
+     "size_spearman": 0.057
+    },
+    "headline": {
+     "days": 250,
+     "correct": 136,
+     "accuracy": 0.544,
+     "p": 0.092,
+     "spearman": -0.001,
+     "ci95": [
+      -0.114,
+      0.118
+     ],
+     "size_spearman": 0.051
+    },
+    "headline_trend": {
+     "days": 250,
+     "correct": 129,
+     "accuracy": 0.516,
+     "p": 0.329,
+     "spearman": 0.082,
+     "ci95": [
+      -0.059,
+      0.229
+     ],
+     "size_spearman": 0.164
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 250,
+     "correct": 121,
+     "accuracy": 0.484,
+     "p": 0.7153
+    },
+    "always_down": {
+     "days": 250,
+     "correct": 129,
+     "accuracy": 0.516,
+     "p": 0.329
+    },
+    "trend_1w_goes_on": {
+     "days": 250,
+     "correct": 126,
+     "accuracy": 0.504,
+     "p": 0.4748
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 52,
+     "correct": 26,
+     "accuracy": 0.5,
+     "p": 0.5551
+    },
+    "2023": {
+     "days": 175,
+     "correct": 80,
+     "accuracy": 0.457,
+     "p": 0.8868
+    },
+    "2024": {
+     "days": 23,
+     "correct": 12,
+     "accuracy": 0.522,
+     "p": 0.5
+    }
+   }
+  },
+  "middle/eth": {
+   "base_days_first_window": 357,
+   "methods": {
+    "trend": {
+     "days": 340,
+     "correct": 171,
+     "accuracy": 0.503,
+     "p": 0.4784,
+     "spearman": -0.073,
+     "ci95": [
+      -0.169,
+      0.025
+     ],
+     "size_spearman": 0.101
+    },
+    "news_day": {
+     "days": 340,
+     "correct": 174,
+     "accuracy": 0.512,
+     "p": 0.3521,
+     "spearman": -0.04,
+     "ci95": [
+      -0.131,
+      0.054
+     ],
+     "size_spearman": -0.07
+    },
+    "news_day_trend": {
+     "days": 340,
+     "correct": 172,
+     "accuracy": 0.506,
+     "p": 0.4354,
+     "spearman": -0.031,
+     "ci95": [
+      -0.136,
+      0.065
+     ],
+     "size_spearman": 0.1
+    },
+    "headline": {
+     "days": 340,
+     "correct": 172,
+     "accuracy": 0.506,
+     "p": 0.4354,
+     "spearman": 0.015,
+     "ci95": [
+      -0.08,
+      0.115
+     ],
+     "size_spearman": -0.008
+    },
+    "headline_trend": {
+     "days": 340,
+     "correct": 149,
+     "accuracy": 0.438,
+     "p": 0.9902,
+     "spearman": -0.106,
+     "ci95": [
+      -0.195,
+      -0.012
+     ],
+     "size_spearman": 0.054
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 340,
+     "correct": 182,
+     "accuracy": 0.535,
+     "p": 0.1061,
+     "spearman": 0.0,
+     "ci95": [
+      -0.117,
+      0.11
+     ],
+     "size_spearman": 0.161
+    },
+    "news_day": {
+     "days": 340,
+     "correct": 178,
+     "accuracy": 0.524,
+     "p": 0.208,
+     "spearman": 0.055,
+     "ci95": [
+      -0.04,
+      0.149
+     ],
+     "size_spearman": 0.087
+    },
+    "news_day_trend": {
+     "days": 340,
+     "correct": 157,
+     "accuracy": 0.462,
+     "p": 0.9285,
+     "spearman": -0.038,
+     "ci95": [
+      -0.141,
+      0.062
+     ],
+     "size_spearman": 0.07
+    },
+    "headline": {
+     "days": 340,
+     "correct": 162,
+     "accuracy": 0.476,
+     "p": 0.8217,
+     "spearman": -0.046,
+     "ci95": [
+      -0.142,
+      0.056
+     ],
+     "size_spearman": 0.032
+    },
+    "headline_trend": {
+     "days": 340,
+     "correct": 182,
+     "accuracy": 0.535,
+     "p": 0.1061,
+     "spearman": 0.01,
+     "ci95": [
+      -0.092,
+      0.111
+     ],
+     "size_spearman": 0.084
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 340,
+     "correct": 170,
+     "accuracy": 0.5,
+     "p": 0.5216
+    },
+    "always_down": {
+     "days": 340,
+     "correct": 170,
+     "accuracy": 0.5,
+     "p": 0.5216
+    },
+    "trend_1w_goes_on": {
+     "days": 340,
+     "correct": 166,
+     "accuracy": 0.488,
+     "p": 0.6872
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 37,
+     "correct": 16,
+     "accuracy": 0.432,
+     "p": 0.838
+    },
+    "2023": {
+     "days": 277,
+     "correct": 123,
+     "accuracy": 0.444,
+     "p": 0.9728
+    },
+    "2024": {
+     "days": 26,
+     "correct": 10,
+     "accuracy": 0.385,
+     "p": 0.9157
+    }
+   }
+  },
+  "middle/gold": {
+   "base_days_first_window": 176,
+   "methods": {
+    "trend": {
+     "days": 160,
+     "correct": 80,
+     "accuracy": 0.5,
+     "p": 0.5315,
+     "spearman": 0.146,
+     "ci95": [
+      -0.015,
+      0.295
+     ],
+     "size_spearman": 0.002
+    },
+    "news_day": {
+     "days": 160,
+     "correct": 85,
+     "accuracy": 0.531,
+     "p": 0.2384,
+     "spearman": 0.051,
+     "ci95": [
+      -0.089,
+      0.19
+     ],
+     "size_spearman": 0.161
+    },
+    "news_day_trend": {
+     "days": 160,
+     "correct": 89,
+     "accuracy": 0.556,
+     "p": 0.0894,
+     "spearman": 0.128,
+     "ci95": [
+      -0.049,
+      0.282
+     ],
+     "size_spearman": 0.043
+    },
+    "headline": {
+     "days": 160,
+     "correct": 75,
+     "accuracy": 0.469,
+     "p": 0.8077,
+     "spearman": -0.001,
+     "ci95": [
+      -0.138,
+      0.13
+     ],
+     "size_spearman": -0.072
+    },
+    "headline_trend": {
+     "days": 160,
+     "correct": 83,
+     "accuracy": 0.519,
+     "p": 0.3464,
+     "spearman": 0.024,
+     "ci95": [
+      -0.145,
+      0.189
+     ],
+     "size_spearman": 0.039
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 160,
+     "correct": 74,
+     "accuracy": 0.463,
+     "p": 0.848,
+     "spearman": -0.05,
+     "ci95": [
+      -0.178,
+      0.081
+     ],
+     "size_spearman": -0.02
+    },
+    "news_day": {
+     "days": 160,
+     "correct": 81,
+     "accuracy": 0.506,
+     "p": 0.4685,
+     "spearman": 0.078,
+     "ci95": [
+      -0.085,
+      0.225
+     ],
+     "size_spearman": 0.033
+    },
+    "news_day_trend": {
+     "days": 160,
+     "correct": 76,
+     "accuracy": 0.475,
+     "p": 0.7616,
+     "spearman": 0.085,
+     "ci95": [
+      -0.086,
+      0.267
+     ],
+     "size_spearman": 0.128
+    },
+    "headline": {
+     "days": 160,
+     "correct": 72,
+     "accuracy": 0.45,
+     "p": 0.9106,
+     "spearman": -0.008,
+     "ci95": [
+      -0.148,
+      0.15
+     ],
+     "size_spearman": -0.08
+    },
+    "headline_trend": {
+     "days": 160,
+     "correct": 66,
+     "accuracy": 0.412,
+     "p": 0.9892,
+     "spearman": -0.159,
+     "ci95": [
+      -0.293,
+      -0.004
+     ],
+     "size_spearman": 0.139
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 160,
+     "correct": 84,
+     "accuracy": 0.525,
+     "p": 0.2901
+    },
+    "always_down": {
+     "days": 160,
+     "correct": 76,
+     "accuracy": 0.475,
+     "p": 0.7616
+    },
+    "trend_1w_goes_on": {
+     "days": 160,
+     "correct": 89,
+     "accuracy": 0.556,
+     "p": 0.0894
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 29,
+     "correct": 12,
+     "accuracy": 0.414,
+     "p": 0.8675
+    },
+    "2023": {
+     "days": 77,
+     "correct": 38,
+     "accuracy": 0.494,
+     "p": 0.5901
+    },
+    "2024": {
+     "days": 54,
+     "correct": 33,
+     "accuracy": 0.611,
+     "p": 0.0668
+    }
+   }
+  },
+  "narrow/btc": {
+   "base_days_first_window": 274,
+   "methods": {
+    "trend": {
+     "days": 132,
+     "correct": 67,
+     "accuracy": 0.508,
+     "p": 0.4653,
+     "spearman": 0.123,
+     "ci95": [
+      -0.066,
+      0.308
+     ],
+     "size_spearman": 0.217
+    },
+    "news_day": {
+     "days": 132,
+     "correct": 74,
+     "accuracy": 0.561,
+     "p": 0.0957,
+     "spearman": 0.075,
+     "ci95": [
+      -0.106,
+      0.268
+     ],
+     "size_spearman": -0.068
+    },
+    "news_day_trend": {
+     "days": 132,
+     "correct": 68,
+     "accuracy": 0.515,
+     "p": 0.3971,
+     "spearman": 0.082,
+     "ci95": [
+      -0.115,
+      0.277
+     ],
+     "size_spearman": 0.012
+    },
+    "headline": {
+     "days": 132,
+     "correct": 69,
+     "accuracy": 0.523,
+     "p": 0.3318,
+     "spearman": 0.017,
+     "ci95": [
+      -0.159,
+      0.211
+     ],
+     "size_spearman": 0.034
+    },
+    "headline_trend": {
+     "days": 132,
+     "correct": 58,
+     "accuracy": 0.439,
+     "p": 0.9307,
+     "spearman": -0.016,
+     "ci95": [
+      -0.199,
+      0.204
+     ],
+     "size_spearman": 0.212
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 132,
+     "correct": 65,
+     "accuracy": 0.492,
+     "p": 0.6029,
+     "spearman": 0.022,
+     "ci95": [
+      -0.154,
+      0.188
+     ],
+     "size_spearman": 0.235
+    },
+    "news_day": {
+     "days": 132,
+     "correct": 67,
+     "accuracy": 0.508,
+     "p": 0.4653,
+     "spearman": -0.053,
+     "ci95": [
+      -0.227,
+      0.122
+     ],
+     "size_spearman": 0.034
+    },
+    "news_day_trend": {
+     "days": 132,
+     "correct": 71,
+     "accuracy": 0.538,
+     "p": 0.2168,
+     "spearman": 0.05,
+     "ci95": [
+      -0.141,
+      0.244
+     ],
+     "size_spearman": 0.044
+    },
+    "headline": {
+     "days": 132,
+     "correct": 72,
+     "accuracy": 0.545,
+     "p": 0.1692,
+     "spearman": 0.019,
+     "ci95": [
+      -0.175,
+      0.213
+     ],
+     "size_spearman": 0.137
+    },
+    "headline_trend": {
+     "days": 132,
+     "correct": 63,
+     "accuracy": 0.477,
+     "p": 0.7287,
+     "spearman": 0.081,
+     "ci95": [
+      -0.108,
+      0.277
+     ],
+     "size_spearman": 0.203
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 132,
+     "correct": 68,
+     "accuracy": 0.515,
+     "p": 0.3971
+    },
+    "always_down": {
+     "days": 132,
+     "correct": 64,
+     "accuracy": 0.485,
+     "p": 0.6682
+    },
+    "trend_1w_goes_on": {
+     "days": 132,
+     "correct": 69,
+     "accuracy": 0.523,
+     "p": 0.3318
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 7,
+     "correct": 5,
+     "accuracy": 0.714,
+     "p": 0.2266
+    },
+    "2023": {
+     "days": 115,
+     "correct": 46,
+     "accuracy": 0.4,
+     "p": 0.9876
+    },
+    "2024": {
+     "days": 10,
+     "correct": 7,
+     "accuracy": 0.7,
+     "p": 0.1719
+    }
+   }
+  },
+  "narrow/eth": {
+   "base_days_first_window": 228,
+   "methods": {
+    "trend": {
+     "days": 125,
+     "correct": 66,
+     "accuracy": 0.528,
+     "p": 0.2958,
+     "spearman": -0.005,
+     "ci95": [
+      -0.196,
+      0.17
+     ],
+     "size_spearman": -0.028
+    },
+    "news_day": {
+     "days": 125,
+     "correct": 69,
+     "accuracy": 0.552,
+     "p": 0.1415,
+     "spearman": 0.07,
+     "ci95": [
+      -0.144,
+      0.279
+     ],
+     "size_spearman": -0.099
+    },
+    "news_day_trend": {
+     "days": 125,
+     "correct": 59,
+     "accuracy": 0.472,
+     "p": 0.7628,
+     "spearman": -0.007,
+     "ci95": [
+      -0.2,
+      0.184
+     ],
+     "size_spearman": 0.031
+    },
+    "headline": {
+     "days": 125,
+     "correct": 57,
+     "accuracy": 0.456,
+     "p": 0.8585,
+     "spearman": -0.004,
+     "ci95": [
+      -0.156,
+      0.168
+     ],
+     "size_spearman": 0.036
+    },
+    "headline_trend": {
+     "days": 125,
+     "correct": 63,
+     "accuracy": 0.504,
+     "p": 0.5,
+     "spearman": -0.041,
+     "ci95": [
+      -0.229,
+      0.137
+     ],
+     "size_spearman": -0.014
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 125,
+     "correct": 72,
+     "accuracy": 0.576,
+     "p": 0.0535,
+     "spearman": 0.13,
+     "ci95": [
+      -0.092,
+      0.306
+     ],
+     "size_spearman": 0.198
+    },
+    "news_day": {
+     "days": 125,
+     "correct": 64,
+     "accuracy": 0.512,
+     "p": 0.4291,
+     "spearman": 0.026,
+     "ci95": [
+      -0.122,
+      0.175
+     ],
+     "size_spearman": 0.232
+    },
+    "news_day_trend": {
+     "days": 125,
+     "correct": 60,
+     "accuracy": 0.48,
+     "p": 0.7042,
+     "spearman": -0.047,
+     "ci95": [
+      -0.225,
+      0.112
+     ],
+     "size_spearman": 0.192
+    },
+    "headline": {
+     "days": 125,
+     "correct": 64,
+     "accuracy": 0.512,
+     "p": 0.4291,
+     "spearman": 0.051,
+     "ci95": [
+      -0.14,
+      0.266
+     ],
+     "size_spearman": 0.17
+    },
+    "headline_trend": {
+     "days": 125,
+     "correct": 72,
+     "accuracy": 0.576,
+     "p": 0.0535,
+     "spearman": 0.128,
+     "ci95": [
+      -0.043,
+      0.3
+     ],
+     "size_spearman": 0.159
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 125,
+     "correct": 63,
+     "accuracy": 0.504,
+     "p": 0.5
+    },
+    "always_down": {
+     "days": 125,
+     "correct": 62,
+     "accuracy": 0.496,
+     "p": 0.5709
+    },
+    "trend_1w_goes_on": {
+     "days": 125,
+     "correct": 67,
+     "accuracy": 0.536,
+     "p": 0.2372
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 6,
+     "correct": 5,
+     "accuracy": 0.833,
+     "p": 0.1094
+    },
+    "2023": {
+     "days": 119,
+     "correct": 58,
+     "accuracy": 0.487,
+     "p": 0.643
+    }
+   }
+  },
+  "narrow/gold": {
+   "base_days_first_window": 77,
+   "methods": {
+    "trend": {
+     "days": 69,
+     "correct": 39,
+     "accuracy": 0.565,
+     "p": 0.1678,
+     "spearman": 0.176,
+     "ci95": [
+      -0.095,
+      0.459
+     ],
+     "size_spearman": -0.207
+    },
+    "news_day": {
+     "days": 69,
+     "correct": 31,
+     "accuracy": 0.449,
+     "p": 0.8322,
+     "spearman": -0.109,
+     "ci95": [
+      -0.35,
+      0.209
+     ],
+     "size_spearman": 0.027
+    },
+    "news_day_trend": {
+     "days": 69,
+     "correct": 40,
+     "accuracy": 0.58,
+     "p": 0.1142,
+     "spearman": 0.004,
+     "ci95": [
+      -0.169,
+      0.195
+     ],
+     "size_spearman": -0.057
+    },
+    "headline": {
+     "days": 69,
+     "correct": 35,
+     "accuracy": 0.507,
+     "p": 0.5,
+     "spearman": 0.104,
+     "ci95": [
+      -0.151,
+      0.337
+     ],
+     "size_spearman": 0.111
+    },
+    "headline_trend": {
+     "days": 69,
+     "correct": 40,
+     "accuracy": 0.58,
+     "p": 0.1142,
+     "spearman": 0.14,
+     "ci95": [
+      -0.119,
+      0.369
+     ],
+     "size_spearman": -0.0
+    }
+   },
+   "full_base_same_days": {
+    "trend": {
+     "days": 69,
+     "correct": 34,
+     "accuracy": 0.493,
+     "p": 0.595,
+     "spearman": -0.036,
+     "ci95": [
+      -0.21,
+      0.147
+     ],
+     "size_spearman": -0.004
+    },
+    "news_day": {
+     "days": 69,
+     "correct": 32,
+     "accuracy": 0.464,
+     "p": 0.7648,
+     "spearman": 0.09,
+     "ci95": [
+      -0.194,
+      0.349
+     ],
+     "size_spearman": -0.016
+    },
+    "news_day_trend": {
+     "days": 69,
+     "correct": 33,
+     "accuracy": 0.478,
+     "p": 0.6848,
+     "spearman": 0.057,
+     "ci95": [
+      -0.203,
+      0.285
+     ],
+     "size_spearman": 0.074
+    },
+    "headline": {
+     "days": 69,
+     "correct": 26,
+     "accuracy": 0.377,
+     "p": 0.9853,
+     "spearman": -0.201,
+     "ci95": [
+      -0.404,
+      0.082
+     ],
+     "size_spearman": 0.176
+    },
+    "headline_trend": {
+     "days": 69,
+     "correct": 27,
+     "accuracy": 0.391,
+     "p": 0.9734,
+     "spearman": -0.191,
+     "ci95": [
+      -0.473,
+      0.091
+     ],
+     "size_spearman": 0.16
+    }
+   },
+   "simple_rules": {
+    "always_up": {
+     "days": 69,
+     "correct": 36,
+     "accuracy": 0.522,
+     "p": 0.405
+    },
+    "always_down": {
+     "days": 69,
+     "correct": 33,
+     "accuracy": 0.478,
+     "p": 0.6848
+    },
+    "trend_1w_goes_on": {
+     "days": 69,
+     "correct": 43,
+     "accuracy": 0.623,
+     "p": 0.0266
+    }
+   },
+   "by_year": {
+    "2022": {
+     "days": 17,
+     "correct": 7,
+     "accuracy": 0.412,
+     "p": 0.8338
+    },
+    "2023": {
+     "days": 38,
+     "correct": 24,
+     "accuracy": 0.632,
+     "p": 0.0717
+    },
+    "2024": {
+     "days": 14,
+     "correct": 9,
+     "accuracy": 0.643,
+     "p": 0.212
+    }
+   }
+  }
+ }
+}

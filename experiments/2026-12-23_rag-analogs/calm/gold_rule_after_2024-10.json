@@ -1,0 +1,111 @@
+{
+ "narrow": {
+  "rule": {
+   "days": 30,
+   "correct": 18,
+   "accuracy": 0.6,
+   "p": 0.1808
+  },
+  "always_up": {
+   "days": 30,
+   "correct": 16,
+   "accuracy": 0.533,
+   "p": 0.4278
+  },
+  "trend_up_share": 0.667,
+  "episodes": 7,
+  "by_year": {
+   "2024": {
+    "days": 19,
+    "correct": 12,
+    "accuracy": 0.632,
+    "p": 0.1796
+   },
+   "2025": {
+    "days": 3,
+    "correct": 1,
+    "accuracy": 0.333,
+    "p": 0.875
+   },
+   "2026": {
+    "days": 8,
+    "correct": 5,
+    "accuracy": 0.625,
+    "p": 0.3633
+   }
+  }
+ },
+ "middle": {
+  "rule": {
+   "days": 83,
+   "correct": 53,
+   "accuracy": 0.639,
+   "p": 0.0076
+  },
+  "always_up": {
+   "days": 83,
+   "correct": 47,
+   "accuracy": 0.566,
+   "p": 0.1361
+  },
+  "trend_up_share": 0.639,
+  "episodes": 13,
+  "by_year": {
+   "2024": {
+    "days": 20,
+    "correct": 13,
+    "accuracy": 0.65,
+    "p": 0.1316
+   },
+   "2025": {
+    "days": 20,
+    "correct": 15,
+    "accuracy": 0.75,
+    "p": 0.0207
+   },
+   "2026": {
+    "days": 43,
+    "correct": 25,
+    "accuracy": 0.581,
+    "p": 0.1802
+   }
+  }
+ },
+ "wide": {
+  "rule": {
+   "days": 189,
+   "correct": 114,
+   "accuracy": 0.603,
+   "p": 0.0028
+  },
+  "always_up": {
+   "days": 189,
+   "correct": 111,
+   "accuracy": 0.587,
+   "p": 0.0098
+  },
+  "trend_up_share": 0.614,
+  "episodes": 19,
+  "by_year": {
+   "2024": {
+    "days": 20,
+    "correct": 13,
+    "accuracy": 0.65,
+    "p": 0.1316
+   },
+   "2025": {
+    "days": 99,
+    "correct": 60,
+    "accuracy": 0.606,
+    "p": 0.0219
+   },
+   "2026": {
+    "days": 70,
+    "correct": 41,
+    "accuracy": 0.586,
+    "p": 0.0941
+   }
+  }
+ },
+ "success": false
+}
