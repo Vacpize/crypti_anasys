@@ -1,0 +1,21 @@
+# Gold series (FINETUNE_PLAN.md, stage 2). Start: nohup bash experiments/run_all.sh experiments/queue_gold.txt > experiments/logs/queue_gold.log 2>&1 &
+run experiments/2026-12-22_gold-big-move/finbert/M_big_2022/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant M --fold 2022
+run experiments/2026-12-22_gold-big-move/finbert/A_big_2022/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant A --fold 2022
+run experiments/2026-12-22_gold-big-move/modernbert-large/M_big_2022/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant M --fold 2022
+run experiments/2026-12-22_gold-big-move/modernbert-large/A_big_2022/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant A --fold 2022
+run experiments/2026-12-22_gold-big-move/finbert/M_big_2023/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant M --fold 2023
+run experiments/2026-12-22_gold-big-move/finbert/A_big_2023/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant A --fold 2023
+run experiments/2026-12-22_gold-big-move/modernbert-large/M_big_2023/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant M --fold 2023
+run experiments/2026-12-22_gold-big-move/modernbert-large/A_big_2023/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant A --fold 2023
+run experiments/2026-12-22_gold-big-move/finbert/M_big_2024/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant M --fold 2024
+run experiments/2026-12-22_gold-big-move/finbert/A_big_2024/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant A --fold 2024
+run experiments/2026-12-22_gold-big-move/modernbert-large/M_big_2024/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant M --fold 2024
+run experiments/2026-12-22_gold-big-move/modernbert-large/A_big_2024/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant A --fold 2024
+run experiments/2026-12-22_gold-big-move/finbert/M_big_2025/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant M --fold 2025
+run experiments/2026-12-22_gold-big-move/finbert/A_big_2025/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant A --fold 2025
+run experiments/2026-12-22_gold-big-move/modernbert-large/M_big_2025/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant M --fold 2025
+run experiments/2026-12-22_gold-big-move/modernbert-large/A_big_2025/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant A --fold 2025
+run experiments/2026-12-22_gold-big-move/finbert/M_big_final/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant M --fold final
+run experiments/2026-12-22_gold-big-move/finbert/A_big_final/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model ProsusAI/finbert --variant A --fold final
+run experiments/2026-12-22_gold-big-move/modernbert-large/M_big_final/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant M --fold final
+run experiments/2026-12-22_gold-big-move/modernbert-large/A_big_final/metrics.json bash experiments/spark_run.sh ft_gold_train.py --model answerdotai/ModernBERT-large --variant A --fold final
